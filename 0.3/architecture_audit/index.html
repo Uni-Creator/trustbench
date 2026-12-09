@@ -1,0 +1,1589 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Evaluation framework for ML model reliability, robustness, uncertainty, and fairness.">
+      
+      
+        <meta name="author" content="Uni-Creator">
+      
+      
+        <link rel="canonical" href="https://uni-creator.github.io/trustbench/0.3/architecture_audit/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>TrustBench Architecture Audit (Phase 0) - TrustBench</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#trustbench-architecture-audit-phase-0" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="TrustBench" class="md-header__button md-logo" aria-label="TrustBench" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TrustBench
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              TrustBench Architecture Audit (Phase 0)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Uni-Creator/trustbench" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Uni-Creator/trustbench
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="TrustBench" class="md-nav__button md-logo" aria-label="TrustBench" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    TrustBench
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Uni-Creator/trustbench" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Uni-Creator/trustbench
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Adapters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataset-adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dataset Adapters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robustness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robustness & Corruptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting & Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-current-architecture-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Current Architecture Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Current Architecture Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-dependencies-pyprojecttoml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Dependencies (pyproject.toml)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-existing-public-apis-evaluation-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Existing Public APIs &amp; Evaluation Workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Existing Public APIs &amp; Evaluation Workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-a-user-currently-evaluates-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a User Currently Evaluates a Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-evaluation-api-returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the Evaluation API Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-metrics-are-registered-and-executed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How Metrics Are Registered and Executed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-models-and-datasets-are-represented" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How Models and Datasets Are Represented
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-important-classes-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Important Classes &amp; Modules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-reusable-components-for-diagnosis-remediation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Reusable Components for Diagnosis &amp; Remediation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-missing-capabilities-existing-placeholder-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Missing Capabilities &amp; Existing Placeholder State
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Missing Capabilities &amp; Existing Placeholder State">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#missing-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing Capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-architectural-limitations-compatibility-issues-to-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Architectural Limitations &amp; Compatibility Issues to Address
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-proposed-architecture-directory-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Proposed Architecture &amp; Directory Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Proposed Architecture &amp; Directory Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Principles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-directory-structure-do-not-create-until-phase-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposed Directory Structure (Do Not Create Until Phase Approval)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recommended-implementation-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recommended Implementation Order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-decisions-requiring-user-approval-before-phase-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Decisions Requiring User Approval Before Phase 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="trustbench-architecture-audit-phase-0">TrustBench Architecture Audit (Phase 0)<a class="headerlink" href="#trustbench-architecture-audit-phase-0" title="Permanent link">&para;</a></h1>
+<p><strong>Scope</strong>: Baseline audit of <code>Uni-Creator/trustbench</code> (v0.2.3) prior to evolving the framework into an ML Model Reliability, Diagnosis, and Remediation Framework.<br />
+<strong>Audit Method</strong>: Direct inspection of <code>src/trustbench/</code>, <code>pyproject.toml</code>, <code>tests/</code>, <code>docs/</code>, and <code>examples/</code>.</p>
+<hr />
+<h2 id="1-current-architecture-overview">1. Current Architecture Overview<a class="headerlink" href="#1-current-architecture-overview" title="Permanent link">&para;</a></h2>
+<p>TrustBench v0.2.3 is structured as a layered, framework-agnostic ML evaluation library built around a protocol-driven core (<code>ModelAdapter</code> and <code>DatasetAdapter</code>), deterministic NumPy/SciPy/scikit-learn metric modules, an extensibility registry, experiment storage backends, and a reporting/CLI layer.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>┌─────────────────────────────────────────────────────────────────────────┐
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>│ Interfaces: TrustBench (benchmark.py) │ Click CLI (cli/main.py) │ API   │
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├─────────────────────────────────────────────────────────────────────────┤
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│ Core Engine: evaluate() (core/evaluator.py), run_adapter_inference()    │
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│              Protocols: ModelAdapter, DatasetAdapter (core/protocols.py)│
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│              Results: EvaluationResult (core/results.py)                │
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├─────────────────────────────────────────────────────────────────────────┤
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│ Task &amp; Metric Evaluators:                                               │
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   evaluation/{classification,calibration,uncertainty,error_detection,   │
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│               selective,distribution_shift,fairness,regression,         │
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│               segmentation,retrieval,streaming}.py                      │
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   robustness/{evaluator,corruptions,severity,aggregation}.py            │
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>├─────────────────────────────────────────────────────────────────────────┤
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│ Adapters &amp; Loaders:                                                     │
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   models/{pytorch,sklearn,onnx,keras,jax,checkpoint}.py                 │
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│   datasets/{memory,torch_dataset,cifar10}.py                            │
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>├─────────────────────────────────────────────────────────────────────────┤
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│ Cross-Cutting: registry/ │ experiments/ │ storage/ │ reporting/ │ config/│
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>└─────────────────────────────────────────────────────────────────────────┘
+</span></code></pre></div>
+<h3 id="core-dependencies-pyprojecttoml">Core Dependencies (<code>pyproject.toml</code>)<a class="headerlink" href="#core-dependencies-pyprojecttoml" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Python</strong>: <code>&gt;=3.11</code></li>
+<li><strong>Core runtime dependencies</strong>: <code>numpy&gt;=1.24.0</code>, <code>scipy&gt;=1.10.0</code>, <code>scikit-learn&gt;=1.3.0</code>, <code>pydantic&gt;=2.0.0</code>, <code>pyyaml&gt;=6.0</code>, <code>click&gt;=8.1.0</code>, <code>jinja2&gt;=3.1.6</code>, <code>pillow&gt;=10.0.0</code>.</li>
+<li><strong>Optional extras</strong>: <code>torch</code> / <code>pytorch</code>, <code>storage</code> (<code>sqlalchemy</code>), <code>api</code> (<code>fastapi</code>, <code>uvicorn</code>), <code>reporting</code> (<code>plotly</code>), <code>onnx</code> (<code>onnxruntime</code>), <code>tensorflow</code>, <code>jax</code>, <code>all</code>.</li>
+<li>Note: Core diagnosis, recommendation, and remediation must rely strictly on the existing core runtime dependencies (plus optional adapter capabilities when wrapping framework models) with <strong>zero LLM or heavy external dependencies</strong>.</li>
+</ul>
+<hr />
+<h2 id="2-existing-public-apis-evaluation-workflow">2. Existing Public APIs &amp; Evaluation Workflow<a class="headerlink" href="#2-existing-public-apis-evaluation-workflow" title="Permanent link">&para;</a></h2>
+<h3 id="how-a-user-currently-evaluates-a-model">How a User Currently Evaluates a Model<a class="headerlink" href="#how-a-user-currently-evaluates-a-model" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>High-Level Object API (<code>TrustBench</code> in <code>src/trustbench/benchmark.py</code>)</strong>:</li>
+<li><code>tb = TrustBench(model, dataset, *, metrics=None, batch_size=100, class_names=None, seed=None, output_dir=None, num_classes=None, device=None)</code></li>
+<li><code>TrustBench.from_config(config_path)</code> constructs an instance from <code>trustbench.yaml</code>.</li>
+<li><code>result = tb.evaluate()</code> (or <code>tb.run()</code>) executes inference and metric computation, optionally saving artifacts if <code>output_dir</code> is set.</li>
+<li><strong>Functional Core API (<code>evaluate</code> in <code>src/trustbench/core/evaluator.py</code>)</strong>:</li>
+<li><code>result = evaluate(model_adapter, dataset_adapter, *, metrics=None, batch_size=100, class_names=None, seed=None, temperature=None)</code></li>
+<li>Persistence-free; accepts <code>ModelAdapter</code> and <code>DatasetAdapter</code>.</li>
+<li><strong>Specialized Task Evaluators</strong>:</li>
+<li><code>evaluate_regression(model, dataset, ...)</code> → <code>RegressionResult</code></li>
+<li><code>evaluate_segmentation(model, dataset, ...)</code> → <code>SegmentationResult</code></li>
+<li><code>evaluate_retrieval(ground_truth, ranked_predictions, ...)</code> → <code>RetrievalResult</code></li>
+<li><code>evaluate_distribution_shift(...)</code> → <code>dict[str, Any]</code></li>
+<li><code>compute_fairness_metrics(...)</code> → <code>dict[str, Any]</code></li>
+<li><code>RobustnessEvaluator</code> (<code>src/trustbench/robustness/evaluator.py</code>) → sweeps corruptions (<code>CorruptedDataset</code>) and aggregates via <code>compute_robustness_aggregation</code>.</li>
+<li><strong>Experiment Lifecycle API (<code>ExperimentManager</code> in <code>src/trustbench/experiments/manager.py</code>)</strong>:</li>
+<li>Coordinates <code>PENDING -&gt; RUNNING -&gt; COMPLETED/FAILED</code> runs backed by <code>FilesystemExperimentStore</code> or <code>SQLiteExperimentStore</code>, plus <code>ExperimentComparator</code> for multi-run comparisons.</li>
+<li><strong>CLI (<code>src/trustbench/cli/main.py</code>)</strong>:</li>
+<li><code>trustbench version</code>, <code>init</code>, <code>validate</code>, <code>evaluate</code>, <code>inspect &lt;run_dir&gt;</code>, <code>compare &lt;run_a&gt; &lt;run_b&gt;</code>.</li>
+</ol>
+<h3 id="what-the-evaluation-api-returns">What the Evaluation API Returns<a class="headerlink" href="#what-the-evaluation-api-returns" title="Permanent link">&para;</a></h3>
+<p><code>evaluate()</code> and <code>TrustBench.evaluate()</code> return an <code>EvaluationResult</code> dataclass (<code>src/trustbench/core/results.py</code>):
+- <code>metrics: dict[str, Any]</code> — keyed by metric group (<code>"classification"</code>, <code>"calibration"</code>, <code>"uncertainty"</code>, <code>"error_detection"</code>, <code>"selective_prediction"</code>, plus any custom metric names) and <code>"summary"</code>.
+- <code>predictions: np.ndarray</code> — predicted class indices <code>(N,)</code>.
+- <code>labels: np.ndarray</code> — ground truth labels <code>(N,)</code>.
+- <code>sample_ids: np.ndarray</code> — sample identifiers <code>(N,)</code>.
+- <code>logits: np.ndarray | None</code> — raw logits <code>(N, C)</code> if supported.
+- <code>probabilities: np.ndarray | None</code> — class probabilities <code>(N, C)</code> if supported.
+- <code>capabilities: dict[str, bool]</code> — <code>{"predict": bool, "predict_proba": bool, "predict_logits": bool}</code>.
+- <code>metadata: dict[str, Any]</code> — <code>batch_size</code>, <code>metrics</code>, <code>class_names</code>, <code>seed</code>.
+- Properties/methods: <code>.summary</code>, <code>.to_predictions_dict()</code>, <code>.save(output_dir, ...)</code>.</p>
+<h3 id="how-metrics-are-registered-and-executed">How Metrics Are Registered and Executed<a class="headerlink" href="#how-metrics-are-registered-and-executed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Built-in metric groups</strong> in <code>core/evaluator.py</code>:</li>
+<li>Default: <code>("classification", "calibration", "uncertainty")</code>.</li>
+<li>Optional built-ins: <code>"error_detection"</code>, <code>"selective_prediction"</code>.</li>
+<li>Groups requiring probabilities return <code>{"skipped": True, "reason": ...}</code> when <code>probabilities is None</code> instead of crashing.</li>
+<li><strong>Custom metric registry</strong> (<code>src/trustbench/registry/metrics.py</code>):</li>
+<li><code>METRIC_REGISTRY</code> (<code>MetricRegistry</code>), <code>@register_metric(...)</code> decorator/function, <code>MetricMetadata</code> (<code>name</code>, <code>description</code>, <code>requires_probabilities</code>, <code>requires_logits</code>, <code>output_type</code>, <code>tags</code>), and <code>RegisteredMetric</code>, which uses <code>inspect.signature</code> to inject <code>predictions</code>, <code>labels</code>, <code>probabilities</code>, <code>logits</code>, <code>sample_ids</code>, and <code>class_names</code>.</li>
+<li>Errors during custom metric execution are captured as <code>{"error": str(exc), "status": "failed"}</code>.</li>
+</ul>
+<h3 id="how-models-and-datasets-are-represented">How Models and Datasets Are Represented<a class="headerlink" href="#how-models-and-datasets-are-represented" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Models (<code>src/trustbench/core/protocols.py</code> &amp; <code>src/trustbench/models/base.py</code>)</strong>:</li>
+<li>Runtime-checkable <code>ModelAdapter</code> protocol and <code>ModelAdapter</code> ABC with:<ul>
+<li><code>num_classes -&gt; int</code></li>
+<li><code>supports_predict_proba -&gt; bool</code></li>
+<li><code>supports_predict_logits -&gt; bool</code></li>
+<li><code>predict(inputs) -&gt; np.ndarray</code></li>
+<li><code>predict_proba(inputs) -&gt; np.ndarray</code></li>
+<li><code>predict_logits(inputs) -&gt; np.ndarray</code></li>
+</ul>
+</li>
+<li>Implementations: <code>PyTorchModelAdapter</code>, <code>SklearnModelAdapter</code>, <code>ONNXModelAdapter</code>, <code>KerasModelAdapter</code>, <code>JAXModelAdapter</code>, and <code>GenericModelAdapter</code>.</li>
+<li><code>TrustBench._wrap_model</code> auto-wraps <code>ModelAdapter</code>, <code>torch.nn.Module</code> (with <code>num_classes</code>), scikit-learn estimators (<code>predict</code> + <code>fit</code>), and ONNX <code>InferenceSession</code> (<code>run</code> + <code>get_inputs</code>).</li>
+<li><strong>Datasets (<code>src/trustbench/core/protocols.py</code> &amp; <code>src/trustbench/datasets/base.py</code>)</strong>:</li>
+<li><code>DatasetAdapter</code> protocol/ABC with <code>__len__()</code>, <code>get_batch(indices)</code>, <code>get_labels()</code>, <code>get_sample_ids()</code>.</li>
+<li>Implementations: <code>InMemoryDatasetAdapter</code>, <code>TorchDatasetAdapter</code>, <code>CIFAR10DatasetAdapter</code>, <code>GenericDatasetAdapter</code>.</li>
+<li><code>TrustBench._wrap_dataset</code> auto-wraps <code>DatasetAdapter</code>, <code>torch.utils.data.DataLoader</code>, and <code>torch.utils.data.Dataset</code>.</li>
+</ul>
+<hr />
+<h2 id="3-important-classes-modules">3. Important Classes &amp; Modules<a class="headerlink" href="#3-important-classes-modules" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Key Symbols</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trustbench.benchmark</code></td>
+<td><code>TrustBench</code>, <code>_wrap_model</code>, <code>_wrap_dataset</code></td>
+<td>High-level entry point</td>
+</tr>
+<tr>
+<td><code>trustbench.core.evaluator</code></td>
+<td><code>evaluate</code>, <code>DEFAULT_METRICS</code></td>
+<td>Persistence-free evaluation orchestrator</td>
+</tr>
+<tr>
+<td><code>trustbench.core.inference</code></td>
+<td><code>run_adapter_inference</code>, <code>InferenceOutput</code></td>
+<td>Batched adapter inference &amp; validation</td>
+</tr>
+<tr>
+<td><code>trustbench.core.results</code></td>
+<td><code>EvaluationResult</code></td>
+<td>Primary evaluation output container</td>
+</tr>
+<tr>
+<td><code>trustbench.core.protocols</code></td>
+<td><code>ModelAdapter</code>, <code>DatasetAdapter</code></td>
+<td>Structural contracts</td>
+</tr>
+<tr>
+<td><code>trustbench.core.exceptions</code></td>
+<td><code>TrustBenchError</code>, <code>UnsupportedCapabilityError</code>, <code>ShapeError</code>, <code>SecurityError</code></td>
+<td>Domain exception hierarchy</td>
+</tr>
+<tr>
+<td><code>trustbench.evaluation.calibration</code></td>
+<td><code>compute_calibration_metrics</code>, <code>compute_adaptive_ece</code>, <code>compute_nll</code>, <code>compute_reliability_diagram_data</code></td>
+<td>ECE, AdaECE, MCE, Brier, NLL</td>
+</tr>
+<tr>
+<td><code>trustbench.evaluation.classification</code></td>
+<td><code>compute_classification_metrics</code>, <code>compute_balanced_accuracy</code></td>
+<td>Accuracy, F1, precision/recall, per-class &amp; confusion matrix</td>
+</tr>
+<tr>
+<td><code>trustbench.evaluation.uncertainty</code></td>
+<td><code>fit_temperature</code>, <code>apply_temperature_scaling</code>, <code>compute_predictive_entropy</code>, <code>compute_energy_scores</code>, <code>compute_uncertainty_metrics</code></td>
+<td>Uncertainty scores &amp; L-BFGS-B temperature scaling</td>
+</tr>
+<tr>
+<td><code>trustbench.evaluation.error_detection</code></td>
+<td><code>compute_error_detection_metrics</code>, <code>compute_binary_detection_curve</code>, <code>compute_fpr_at_tpr</code></td>
+<td>AUROC, AUPRC, FPR@95%TPR, slice error rates</td>
+</tr>
+<tr>
+<td><code>trustbench.evaluation.selective</code></td>
+<td><code>compute_selective_prediction_metrics</code>, <code>compute_risk_coverage</code>, <code>compute_optimal_aurc</code></td>
+<td>Risk-coverage curve, AURC, Excess AURC</td>
+</tr>
+<tr>
+<td><code>trustbench.evaluation.distribution_shift</code></td>
+<td><code>evaluate_distribution_shift</code>, <code>compute_label_distribution_shift</code>, <code>compute_ood_detection_metrics</code>, <code>ShiftType</code></td>
+<td>Shift &amp; drift metrics</td>
+</tr>
+<tr>
+<td><code>trustbench.robustness.aggregation</code></td>
+<td><code>compute_robustness_aggregation</code></td>
+<td>Corruption-wise, severity-wise, worst-case summaries</td>
+</tr>
+<tr>
+<td><code>trustbench.robustness.evaluator</code></td>
+<td><code>RobustnessEvaluator</code></td>
+<td>Corruption sweep evaluator</td>
+</tr>
+<tr>
+<td><code>trustbench.experiments.comparison</code></td>
+<td><code>ExperimentComparator</code>, <code>validate_compatibility</code>, <code>METRIC_DIRECTIONS</code></td>
+<td>Cross-experiment metric comparison &amp; delta directionality</td>
+</tr>
+<tr>
+<td><code>trustbench.reporting.result_io</code></td>
+<td><code>save_result</code></td>
+<td>Artifact + JSON + HTML persistence</td>
+</tr>
+<tr>
+<td><code>trustbench.reporting.schema</code></td>
+<td><code>build_report_dict</code>, <code>generate_json_report</code></td>
+<td>Versioned (<code>1.0</code>) JSON report schema</td>
+</tr>
+<tr>
+<td><code>trustbench.reporting.html_report</code></td>
+<td><code>generate_html_report</code></td>
+<td>Standalone Jinja2 + optional Plotly HTML report</td>
+</tr>
+<tr>
+<td><code>trustbench.cli.main</code></td>
+<td><code>app</code>, <code>evaluate_cmd</code>, <code>inspect</code>, <code>compare</code></td>
+<td>Click CLI</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-reusable-components-for-diagnosis-remediation">4. Reusable Components for Diagnosis &amp; Remediation<a class="headerlink" href="#4-reusable-components-for-diagnosis-remediation" title="Permanent link">&para;</a></h2>
+<p>The following existing components can be directly reused without duplication:</p>
+<ol>
+<li><strong>Calibration &amp; Probability Evidence</strong>:</li>
+<li><code>compute_calibration_metrics</code> already produces <code>ece</code>, <code>adaptive_ece</code>, <code>mce</code>, <code>brier_score</code>, <code>nll</code>, and <code>reliability_diagram</code> (containing bin-level confidences, accuracies, counts, and calibration gaps).</li>
+<li><strong>Classification &amp; Per-Class Breakdown</strong>:</li>
+<li><code>compute_classification_metrics</code> already computes <code>accuracy</code>, <code>balanced_accuracy</code>, <code>macro_f1</code>, <code>macro_precision</code>, <code>macro_recall</code>, <code>per_class</code> (each class's <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>support</code>), and <code>confusion_matrix</code>. This gives direct evidence for <strong>class imbalance</strong> and <strong>decision threshold</strong> diagnostics.</li>
+<li><strong>Temperature Scaling Primitives</strong>:</li>
+<li><code>trustbench.evaluation.uncertainty.fit_temperature(val_logits, val_labels)</code> and <code>apply_temperature_scaling(logits, temperature)</code> already exist and can power Phase 4 Temperature Scaling remediation after adding input/edge-case validation.</li>
+<li><strong>Error Detection &amp; Risk-Coverage Metrics</strong>:</li>
+<li><code>compute_error_detection_metrics</code> and <code>compute_selective_prediction_metrics</code> provide AUROC, AUPRC, FPR@95%TPR, and AURC/Excess AURC.</li>
+<li><strong>Robustness &amp; Shift Outputs</strong>:</li>
+<li><code>compute_robustness_aggregation</code> and <code>evaluate_distribution_shift</code> already compute <code>mean_accuracy_drop</code>, <code>relative_accuracy_drop</code>, <code>mean_calibration_degradation</code>, <code>corruption_wise</code>, <code>severity_wise</code>, and <code>worst_case_condition</code>.</li>
+<li><strong>Comparison Directionality &amp; Reporting</strong>:</li>
+<li><code>METRIC_DIRECTIONS</code> (<code>src/trustbench/experiments/comparison.py</code>) already encodes higher-is-better vs. lower-is-better semantics for 22 standard metrics.</li>
+<li><code>NpEncoder</code>, <code>save_experiment_artifacts</code>, <code>load_experiment_artifacts</code>, <code>build_report_dict</code>, and <code>generate_html_report</code> provide serialization and presentation infrastructure.</li>
+<li><code>Registry</code> pattern (<code>MetricRegistry</code>) provides a clean template for <code>DiagnosisRuleRegistry</code>, <code>RecommendationRegistry</code>, and <code>RemediationRegistry</code>.</li>
+</ol>
+<hr />
+<h2 id="5-missing-capabilities-existing-placeholder-state">5. Missing Capabilities &amp; Existing Placeholder State<a class="headerlink" href="#5-missing-capabilities-existing-placeholder-state" title="Permanent link">&para;</a></h2>
+<h3 id="missing-capabilities">Missing Capabilities<a class="headerlink" href="#missing-capabilities" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>No Existing Diagnosis, Recommendation, or Remediation Logic</strong>:</li>
+<li>A search across <code>src/</code> and <code>docs/</code> confirms there are <strong>no</strong> executable diagnosis, recommendation, or remediation modules. (<code>docs/metrics.md</code> only contains a static human-readable interpretation table.)</li>
+<li>Note: <code>src/trustbench/diagnosis/</code> currently contains empty (0-byte) placeholder files (<code>__init__.py</code>, <code>issue.py</code>, <code>engine.py</code>, <code>registry.py</code>, and an empty <code>rules/</code> directory) with no code.</li>
+<li><strong>No Training/Validation Split Comparison Representation</strong>:</li>
+<li><code>EvaluationResult</code> holds a single split's evaluation. Overfitting diagnosis needs an optional structured context/input (e.g., training metrics vs. validation metrics, or a second <code>EvaluationResult</code> / history dict) so overfitting rules have explicit evidence rather than guessing.</li>
+<li><strong>No Non-Mutating Model/Adapter Wrapper Pattern for Remediation</strong>:</li>
+<li>Currently no <code>ModelAdapter</code> wrappers exist to post-process logits (temperature scaling) or binary decision thresholds without mutating the underlying model.</li>
+<li><strong>No Before/After Remediation Comparison Verdict</strong>:</li>
+<li><code>ExperimentComparator</code> computes raw metric deltas (<code>absolute_difference</code>, <code>relative_percent_change</code>, <code>preferred</code> per metric), but has no holistic remediation verification verdict (e.g., <em>Improvement verified</em>, <em>Partial improvement</em>, <em>No meaningful improvement</em>, <em>Regression detected</em>, <em>Inconclusive</em>), acceptance criteria checking, calibration-only vs. overall distinction, or leakage-prevention split metadata.</li>
+<li><strong>Extensions Needed on Existing Components</strong>:</li>
+<li><code>TrustBench</code> (<code>benchmark.py</code>): Add <code>.diagnose()</code>, <code>.recommend()</code>, <code>.remediate()</code>, <code>.compare()</code> (or integrated helpers) while keeping <code>.evaluate()</code> and <code>.run()</code> unchanged.</li>
+<li><code>cli/main.py</code>: Add <code>diagnose</code>, <code>recommend</code>, <code>remediate</code>, and extend or preserve <code>compare</code>.</li>
+<li><code>reporting/schema.py</code> &amp; <code>html_report.py</code>: Optional additive sections for <code>diagnosis</code>, <code>recommendations</code>, <code>remediation</code>, and <code>comparison</code>.</li>
+</ol>
+<hr />
+<h2 id="6-architectural-limitations-compatibility-issues-to-address">6. Architectural Limitations &amp; Compatibility Issues to Address<a class="headerlink" href="#6-architectural-limitations-compatibility-issues-to-address" title="Permanent link">&para;</a></h2>
+<p>Inspecting the codebase revealed several concrete architectural details that would cause bugs if not accounted for:</p>
+<ol>
+<li><strong>CRITICAL — <code>run_adapter_inference</code> Probability/Logits Precedence (<code>src/trustbench/core/inference.py:89-117</code>)</strong>:</li>
+<li>When <code>model.supports_predict_logits</code> is <code>True</code>, <code>run_adapter_inference</code> calls <code>model.predict_logits(batch)</code>, computes <code>softmax(logits)</code> and <code>argmax(logits)</code> internally, and <strong><code>continue</code>s without calling <code>model.predict_proba()</code> or <code>model.predict()</code></strong>.</li>
+<li><em>Impact on Phase 4 Remediation</em>:<ul>
+<li>A <strong>Temperature Scaling wrapper</strong> must override <code>predict_logits</code> (returning <code>logits / temperature</code>) AND <code>predict_proba</code> (returning calibrated softmax probabilities), rather than only overriding <code>predict_proba</code>.</li>
+<li>A <strong>Decision Threshold wrapper</strong> adjusts predicted class labels (<code>predict</code>) based on a threshold <code>tau != 0.5</code> applied to positive-class probabilities, without changing underlying logits or calibrated probabilities. If <code>supports_predict_logits</code> or <code>supports_predict_proba</code> causes <code>run_adapter_inference</code> to overwrite <code>predictions = np.argmax(logits, axis=1)</code> or <code>np.argmax(probabilities, axis=1)</code>, threshold optimization would be silently bypassed during <code>evaluate()</code>!</li>
+<li><em>Recommendation</em>: In Phase 4/5, inspect and cleanly allow <code>run_adapter_inference</code> (or the threshold wrapper / <code>ModelAdapter</code> protocol) to preserve custom <code>model.predict(batch)</code> decisions when a custom decision rule/threshold is active (e.g., an optional flag/property such as <code>uses_custom_decision_rule</code> or calling <code>predict()</code> when available), while keeping 100% backward compatibility for all existing adapters.</li>
+</ul>
+</li>
+<li><strong>Minor Bug in <code>reporting/schema.py:105</code></strong>:</li>
+<li><code>build_report_dict</code> reads <code>result.metrics.get("selective", {})</code>, whereas <code>core/evaluator.py:94</code> stores the key <code>"selective_prediction"</code>. This should be handled carefully (check <code>"selective_prediction"</code> with fallback to <code>"selective"</code>) when extending reporting.</li>
+<li><strong><code>EvaluationResult</code> Lacks Input / Context Slots for Multi-Split or Robustness Diagnosis</strong>:</li>
+<li>Overfitting diagnosis requires train vs. validation metrics; robustness diagnosis requires corruption/shift results (which <code>RobustnessEvaluator</code> currently returns as a dict rather than an <code>EvaluationResult</code>).</li>
+<li><em>Solution</em>: <code>DiagnosisEngine.diagnose(...)</code> should accept <code>EvaluationResult</code> plus optional structured <code>context</code> / <code>train_result</code> / <code>validation_result</code> / <code>robustness_results</code> (or raw metric dicts), and gracefully skip rules whose required evidence is absent with explicit warnings/informational notes rather than crashing.</li>
+<li><strong>Auto-Wrapping Scope in <code>TrustBench._wrap_model</code> (<code>benchmark.py:13-57</code>)</strong>:</li>
+<li><code>_wrap_model</code> recognizes <code>ModelAdapter</code>, <code>nn.Module</code>, sklearn estimators (<code>predict</code> + <code>fit</code>), and ONNX <code>InferenceSession</code>. A remediated wrapper implementing <code>ModelAdapter</code> will pass <code>isinstance(model, ModelAdapter)</code> cleanly, preserving compatibility with <code>TrustBench(fixed_model, dataset)</code> and <code>evaluate(fixed_model, dataset)</code>.</li>
+<li><code>TrustBench._wrap_dataset</code> currently only recognizes <code>DatasetAdapter</code>, PyTorch <code>DataLoader</code>, and <code>Dataset</code> (does not auto-wrap <code>InMemoryDatasetAdapter</code>-compatible raw arrays or tuples unless wrapped). Preserving that or clearly documenting <code>InMemoryDatasetAdapter</code> usage avoids unexpected breaking changes.</li>
+<li><strong>Strict Config Schema (<code>src/trustbench/config/schema.py</code>)</strong>:</li>
+<li>All Pydantic models use <code>ConfigDict(extra="forbid")</code>. Any future config additions for diagnosis/remediation (Phase 7) must be optional fields with defaults so existing <code>trustbench.yaml</code> files remain valid.</li>
+<li><strong><code>fit_temperature</code> Edge-Case Robustness (<code>src/trustbench/evaluation/uncertainty.py:67-97</code>)</strong>:</li>
+<li>Does not currently validate empty inputs, NaN/Inf logits, invalid class indices, or 1D binary logits. The Phase 4 remediation fix should wrap/validate inputs cleanly before calling <code>fit_temperature</code>.</li>
+<li><strong>Existing <code>trustbench compare</code> CLI Command (<code>cli/main.py:269</code>)</strong>:</li>
+<li><code>trustbench compare RUN_A RUN_B</code> already compares two saved artifact directories via <code>summary</code> blocks. Extending <code>compare</code> in Phase 7 must remain backward-compatible with positional <code>RUN_A RUN_B</code> arguments.</li>
+</ol>
+<hr />
+<h2 id="7-proposed-architecture-directory-structure">7. Proposed Architecture &amp; Directory Structure<a class="headerlink" href="#7-proposed-architecture-directory-structure" title="Permanent link">&para;</a></h2>
+<h3 id="design-principles">Design Principles<a class="headerlink" href="#design-principles" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Separation of Concerns</strong>:</li>
+<li><code>diagnosis/</code> inspects evidence and emits structured <code>Issue</code> objects (<code>DiagnosisReport</code>). It never mutates models.</li>
+<li><code>recommendations/</code> maps <code>DiagnosisReport</code> + <code>Issue</code>s to actionable <code>Recommendation</code> strategies without an LLM.</li>
+<li><code>remediation/</code> exposes previewable, approval-gated, non-mutating <code>Fix</code> transforms returning wrapped <code>ModelAdapter</code> instances + provenance records.</li>
+<li><code>comparison</code> (extending <code>experiments/comparison.py</code> or a dedicated before/after evaluator module) verifies remediation outcomes against acceptance criteria.</li>
+<li><strong>Framework-Agnostic Core</strong>: All three new subsystems operate on <code>EvaluationResult</code>, <code>ModelAdapter</code>, <code>DatasetAdapter</code>, and NumPy arrays.</li>
+<li><strong>Deterministic &amp; Explainable</strong>: Every <code>Issue</code>, <code>Recommendation</code>, and <code>FixResult</code> carries explicit quantitative evidence, thresholds, assumptions, and trace metadata.</li>
+</ul>
+<h3 id="proposed-directory-structure-do-not-create-until-phase-approval">Proposed Directory Structure (Do Not Create Until Phase Approval)<a class="headerlink" href="#proposed-directory-structure-do-not-create-until-phase-approval" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>src/trustbench/
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── diagnosis/                  # Phase 1 &amp; Phase 2
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│   ├── __init__.py
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>│   ├── issue.py                # Issue, IssueSeverity, IssueCategory, DiagnosisReport
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>│   ├── registry.py             # DiagnosticRule protocol/ABC, RuleRegistry, @register_rule
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>│   ├── engine.py               # DiagnosisEngine (config, filtering, dedup, ranking, warnings)
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>│   └── rules/
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>│       ├── __init__.py
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>│       ├── calibration.py      # ECE, Adaptive ECE, Brier, NLL diagnostics
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>│       ├── overfitting.py      # Train-vs-val gap diagnostics (requires multi-split evidence)
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>│       ├── imbalance.py        # Class frequency &amp; per-class recall disparity diagnostics
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>│       ├── robustness.py       # Corruption/perturbation degradation diagnostics
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>│       └── threshold.py        # Precision/recall trade-off &amp; FP/FN imbalance diagnostics
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>│
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>├── recommendations/            # Phase 3
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>│   ├── __init__.py
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>│   ├── recommendation.py       # Recommendation, AutomationLevel, RecommendationReport
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>│   ├── registry.py             # RecommendationStrategy protocol/ABC, RecommendationRegistry
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>│   ├── engine.py               # RecommendationEngine (issue-to-strategy matching &amp; ranking)
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>│   └── strategies/
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>│       ├── __init__.py
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>│       ├── calibration.py      # Temperature scaling strategy
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>│       ├── regularization.py   # Weight decay / dropout / early stopping / complexity guidance
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>│       ├── augmentation.py     # Targeted &amp; robustness augmentation strategy
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>│       ├── imbalance.py        # Class weighting / resampling / stratified split strategy
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>│       └── threshold.py        # Decision threshold optimization strategy
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>│
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>├── remediation/                # Phase 4
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>│   ├── __init__.py
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>│   ├── base.py                 # Fix, FixPreview, FixResult, Calibration/Threshold ModelWrappers
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>│   ├── registry.py             # FixRegistry
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>│   ├── engine.py               # RemediationEngine (check applicability, preview, approve &amp; apply)
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>│   └── fixes/
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>│       ├── __init__.py
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>│       ├── temperature_scaling.py      # Non-mutating TemperatureScaledModelAdapter fix
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>│       └── threshold_optimization.py   # Non-mutating ThresholdAdjustedModelAdapter fix
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>│
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>├── evaluation/ / experiments/  # Phase 5: Before/After Remediation Comparison
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>│   └── (extend experiments/comparison.py or add remediation comparison helper)
+</span><span id="__span-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>│
+</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a>├── benchmark.py                # Phase 6: TrustBench.diagnose / recommend / remediate / compare
+</span><span id="__span-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a>├── cli/main.py                 # Phase 7: trustbench diagnose / recommend / remediate / compare
+</span><span id="__span-1-43"><a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a>└── reporting/                  # Phase 7: Extend schema.py / html_report.py / tables.py
+</span></code></pre></div>
+<hr />
+<h2 id="8-recommended-implementation-order">8. Recommended Implementation Order<a class="headerlink" href="#8-recommended-implementation-order" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Phase 1 — Diagnosis Foundation</strong>: <code>Issue</code>, <code>IssueSeverity</code>, <code>DiagnosisReport</code>, <code>DiagnosticRule</code>, <code>RuleRegistry</code>, <code>DiagnosisEngine</code>, and unit tests (handling disabled rules, missing metrics, deduplication, and certainty vs. severity separation).</li>
+<li><strong>Phase 2 — Initial Diagnostic Rules</strong>: Calibration, overfitting, class imbalance, robustness, and decision threshold rules with configurable, dataset-aware thresholds and positive/negative/missing-evidence unit tests.</li>
+<li><strong>Phase 3 — Recommendation Engine</strong>: <code>Recommendation</code>, <code>AutomationLevel</code>, <code>RecommendationEngine</code>, <code>RecommendationRegistry</code>, and evidence-linked strategies for all 5 problem areas.</li>
+<li><strong>Phase 4 — Remediation Foundation</strong>: <code>RemediationEngine</code>, preview &amp; explicit <code>approve=True</code> gate, non-mutating <code>ModelAdapter</code> wrappers, split-leakage safeguards, Fix 1 (Temperature Scaling), Fix 2 (Binary Decision Threshold Optimization, plus solving the <code>run_adapter_inference</code> <code>predict()</code> override behavior).</li>
+<li><strong>Phase 5 — Before/After Evaluation &amp; Verification</strong>: Structured comparison between original and remediated models using <code>METRIC_DIRECTIONS</code>, acceptance criteria, holistic verdicts (<em>Improvement verified</em>, <em>Partial improvement</em>, <em>No meaningful improvement</em>, <em>Regression detected</em>, <em>Inconclusive</em>), and provenance.</li>
+<li><strong>Phase 6 — Public API Integration</strong>: Integrate into <code>TrustBench</code> and <code>trustbench.__init__</code> with full backward compatibility and end-to-end integration tests.</li>
+<li><strong>Phase 7 — CLI &amp; Reporting</strong>: Extend <code>trustbench.cli.main</code> (<code>diagnose</code>, <code>recommend</code>, <code>remediate</code>, enhanced <code>compare</code>) and add optional diagnosis/remediation sections to JSON/HTML reports.</li>
+<li><strong>Phase 8 — Documentation &amp; Release Readiness</strong>: Update <code>README.md</code>, <code>docs/</code>, <code>CHANGELOG.md</code>, add end-to-end example, and run full verification (<code>uv run pytest</code>, <code>uv run ruff check</code>, <code>uv run mypy</code>).</li>
+</ol>
+<hr />
+<h2 id="9-decisions-requiring-user-approval-before-phase-1">9. Decisions Requiring User Approval Before Phase 1<a class="headerlink" href="#9-decisions-requiring-user-approval-before-phase-1" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Inference Engine Decision-Rule Override (<code>src/trustbench/core/inference.py</code>)</strong>: Approve allowing <code>run_adapter_inference</code> to respect custom <code>predict()</code> outputs when a <code>ModelAdapter</code> indicates a custom decision rule (such as an optimized threshold wrapper), instead of always recomputing <code>argmax(logits)</code> / <code>argmax(probabilities)</code>.</li>
+<li><strong>Threshold &amp; Diagnosis Input Model</strong>: Confirm whether <code>DiagnosisEngine.diagnose(...)</code> should accept <code>EvaluationResult</code> plus an optional <code>DiagnosticContext</code> (for train/validation comparison metrics, class counts, or <code>RobustnessEvaluator</code> dict outputs) so existing <code>EvaluationResult</code> remains untouched.</li>
+<li><strong>Diagnostic Certainty vs. Severity Modeling</strong>: Confirm keeping <code>severity</code> (<code>critical</code>, <code>high</code>, <code>medium</code>, <code>low</code>, <code>informational</code>) and <code>certainty</code> (e.g., <code>float</code> in <code>[0.0, 1.0]</code> or categorical confidence derived from sample size and evidence completeness) as strictly separate fields on <code>Issue</code>.</li>
+<li><strong>Directory &amp; Module Placement</strong>: Approve the proposed package layout (<code>diagnosis/</code>, <code>recommendations/</code>, <code>remediation/</code>) and confirm replacing the empty placeholder files currently in <code>src/trustbench/diagnosis/</code> during Phase 1.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
