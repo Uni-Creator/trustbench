@@ -1,0 +1,2711 @@
+{
+  "software": {
+    "python": "3.11.16",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "trustbench": "0.3.0",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.1",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+  },
+  "models": {
+    "shufflenetv2_0_5": {
+      "baseline": {
+        "classification": {
+          "accuracy": 0.8732,
+          "balanced_accuracy": 0.8732,
+          "macro_f1": 0.8729686240196639,
+          "micro_f1": 0.8732,
+          "weighted_f1": 0.8729686240196639,
+          "macro_precision": 0.8730496768329419,
+          "micro_precision": 0.8732,
+          "weighted_precision": 0.8730496768329418,
+          "macro_recall": 0.8732,
+          "micro_recall": 0.8732,
+          "weighted_recall": 0.8732,
+          "per_class": {
+            "class_0": {
+              "precision": 0.8707482993197279,
+              "recall": 0.896,
+              "f1": 0.8831936914736324,
+              "support": 1000
+            },
+            "class_1": {
+              "precision": 0.9473684210526315,
+              "recall": 0.936,
+              "f1": 0.9416498993963782,
+              "support": 1000
+            },
+            "class_2": {
+              "precision": 0.8301314459049545,
+              "recall": 0.821,
+              "f1": 0.8255404725992961,
+              "support": 1000
+            },
+            "class_3": {
+              "precision": 0.7680084745762712,
+              "recall": 0.725,
+              "f1": 0.7458847736625515,
+              "support": 1000
+            },
+            "class_4": {
+              "precision": 0.8634097706879362,
+              "recall": 0.866,
+              "f1": 0.8647029455816275,
+              "support": 1000
+            },
+            "class_5": {
+              "precision": 0.7887189292543021,
+              "recall": 0.825,
+              "f1": 0.8064516129032258,
+              "support": 1000
+            },
+            "class_6": {
+              "precision": 0.9067460317460317,
+              "recall": 0.914,
+              "f1": 0.9103585657370518,
+              "support": 1000
+            },
+            "class_7": {
+              "precision": 0.9105858170606372,
+              "recall": 0.886,
+              "f1": 0.8981246832235175,
+              "support": 1000
+            },
+            "class_8": {
+              "precision": 0.9318637274549099,
+              "recall": 0.93,
+              "f1": 0.9309309309309309,
+              "support": 1000
+            },
+            "class_9": {
+              "precision": 0.9129158512720157,
+              "recall": 0.933,
+              "f1": 0.9228486646884273,
+              "support": 1000
+            }
+          }
+        },
+        "calibration": {
+          "brier_score": 0.18628330528736115,
+          "ece": 0.02137148990333077,
+          "adaptive_ece": 0.02138968785405157,
+          "mce": 0.11304364246981485,
+          "nll": 0.38231733441352844,
+          "bin_confidences": [
+            0.0,
+            0.0,
+            0.0,
+            0.2440992146730423,
+            0.3066037893295288,
+            0.3693698048591614,
+            0.4371093511581421,
+            0.5024387836456299,
+            0.5665822625160217,
+            0.6335216760635376,
+            0.699939489364624,
+            0.7675798535346985,
+            0.8345198631286621,
+            0.903050422668457,
+            0.9896931052207947
+          ],
+          "bin_accuracies": [
+            0.0,
+            0.0,
+            0.0,
+            0.35714285714285715,
+            0.3333333333333333,
+            0.38461538461538464,
+            0.46113989637305697,
+            0.49842271293375395,
+            0.5304878048780488,
+            0.5782122905027933,
+            0.6675675675675675,
+            0.6930946291560103,
+            0.8,
+            0.854320987654321,
+            0.978509373571102
+          ],
+          "bin_counts": [
+            0,
+            0,
+            0,
+            14,
+            42,
+            91,
+            193,
+            317,
+            328,
+            358,
+            370,
+            391,
+            525,
+            810,
+            6561
+          ]
+        },
+        "uncertainty": {
+          "mean_entropy": 0.3058592677116394,
+          "std_entropy": 0.40563932061195374,
+          "min_entropy": 8.259977448688005e-07,
+          "max_entropy": 1.972686529159546,
+          "median_entropy": 0.08771634846925735,
+          "mean_max_probability": 0.8928253650665283
+        },
+        "error_detection": {
+          "error_count": 1268,
+          "total_samples": 10000,
+          "error_rate": 0.1268,
+          "max_softmax_probability": {
+            "auroc": 0.8839735296837767,
+            "auprc": 0.47806368996039555,
+            "fpr_at_95_tpr": 0.3907466788822721,
+            "detection_error": 0.18715833274326563,
+            "detection_accuracy": 0.8128416672567343,
+            "highest_confidence_error_rate": 0.0,
+            "lowest_confidence_error_rate": 0.517
+          },
+          "predictive_entropy": {
+            "auroc": 0.8814993547790426,
+            "auprc": 0.45836430901434305,
+            "fpr_at_95_tpr": 0.3897159871736143,
+            "detection_error": 0.18695006293252564,
+            "detection_accuracy": 0.8130499370674744,
+            "highest_confidence_error_rate": 0.0,
+            "lowest_confidence_error_rate": 0.509
+          },
+          "energy_score": {
+            "auroc": 0.8257692074258934,
+            "auprc": 0.3682318812893449,
+            "fpr_at_95_tpr": 0.527027027027027,
+            "detection_error": 0.24516355231347475,
+            "detection_accuracy": 0.7548364476865252,
+            "highest_confidence_error_rate": 0.003,
+            "lowest_confidence_error_rate": 0.406
+          }
+        },
+        "selective_prediction": {
+          "max_softmax_probability": {
+            "curve": [
+              {
+                "coverage": 1.0,
+                "retained_fraction": 1.0,
+                "samples_retained": 10000,
+                "threshold": 0.22501850128173828,
+                "error_rate": 0.1268,
+                "accuracy": 0.8732
+              },
+              {
+                "coverage": 0.9,
+                "retained_fraction": 0.9,
+                "samples_retained": 9000,
+                "threshold": 0.6035252213478088,
+                "error_rate": 0.08344444444444445,
+                "accuracy": 0.9165555555555556
+              },
+              {
+                "coverage": 0.8,
+                "retained_fraction": 0.8,
+                "samples_retained": 8000,
+                "threshold": 0.7840301990509033,
+                "error_rate": 0.048625,
+                "accuracy": 0.951375
+              },
+              {
+                "coverage": 0.7,
+                "retained_fraction": 0.7,
+                "samples_retained": 7000,
+                "threshold": 0.9019864201545715,
+                "error_rate": 0.029,
+                "accuracy": 0.971
+              },
+              {
+                "coverage": 0.5,
+                "retained_fraction": 0.5,
+                "samples_retained": 5000,
+                "threshold": 0.985595703125,
+                "error_rate": 0.0092,
+                "accuracy": 0.9908
+              }
+            ],
+            "aurc": 0.025097418096969342,
+            "optimal_aurc": 0.008408580433019225,
+            "excess_aurc": 0.016688837663950115
+          },
+          "predictive_entropy": {
+            "curve": [
+              {
+                "coverage": 1.0,
+                "retained_fraction": 1.0,
+                "samples_retained": 10000,
+                "threshold": -1.972686529159546,
+                "error_rate": 0.1268,
+                "accuracy": 0.8732
+              },
+              {
+                "coverage": 0.9,
+                "retained_fraction": 0.9,
+                "samples_retained": 9000,
+                "threshold": -0.9567074775695801,
+                "error_rate": 0.08433333333333333,
+                "accuracy": 0.9156666666666666
+              },
+              {
+                "coverage": 0.8,
+                "retained_fraction": 0.8,
+                "samples_retained": 8000,
+                "threshold": -0.6580270528793335,
+                "error_rate": 0.049625,
+                "accuracy": 0.950375
+              },
+              {
+                "coverage": 0.7,
+                "retained_fraction": 0.7,
+                "samples_retained": 7000,
+                "threshold": -0.39011216163635254,
+                "error_rate": 0.030285714285714287,
+                "accuracy": 0.9697142857142858
+              },
+              {
+                "coverage": 0.5,
+                "retained_fraction": 0.5,
+                "samples_retained": 5000,
+                "threshold": -0.08762117475271225,
+                "error_rate": 0.0092,
+                "accuracy": 0.9908
+              }
+            ],
+            "aurc": 0.025414084263299327,
+            "optimal_aurc": 0.008408580433019225,
+            "excess_aurc": 0.0170055038302801
+          }
+        }
+      },
+      "robustness": {
+        "gaussian_noise": {
+          "1": {
+            "accuracy": 0.7969,
+            "ece": 0.054269896924495714
+          },
+          "2": {
+            "accuracy": 0.3636,
+            "ece": 0.404635150334239
+          },
+          "3": {
+            "accuracy": 0.1388,
+            "ece": 0.7071187555491923
+          }
+        },
+        "gaussian_blur": {
+          "1": {
+            "accuracy": 0.8392,
+            "ece": 0.029418906931579135
+          },
+          "2": {
+            "accuracy": 0.3446,
+            "ece": 0.3695628983318805
+          },
+          "3": {
+            "accuracy": 0.2051,
+            "ece": 0.499467006149888
+          }
+        },
+        "brightness": {
+          "1": {
+            "accuracy": 0.8674,
+            "ece": 0.018925175029039416
+          },
+          "2": {
+            "accuracy": 0.8393,
+            "ece": 0.024035270661115632
+          },
+          "3": {
+            "accuracy": 0.7347,
+            "ece": 0.05852931074351071
+          }
+        },
+        "contrast": {
+          "1": {
+            "accuracy": 0.8686,
+            "ece": 0.02115676304399968
+          },
+          "2": {
+            "accuracy": 0.8331,
+            "ece": 0.031998733600974105
+          },
+          "3": {
+            "accuracy": 0.6932,
+            "ece": 0.09317595680058005
+          }
+        }
+      },
+      "diagnosis": [],
+      "recommendations": [],
+      "remediation": {
+        "remediation_id": "temperature_scaling",
+        "strategy_id": "temperature_scaling_strategy",
+        "status": "success",
+        "approved": 1,
+        "original_model_preserved": 1,
+        "remediated_model_type": "trustbench.remediation.strategies.temperature_scaling.TemperatureScaledModelAdapter",
+        "model_identity": {
+          "model_class": "trustbench.models.pytorch.PyTorchModelAdapter",
+          "instance_id": 140309776562640,
+          "num_classes": 10,
+          "supports_predict_proba": 1,
+          "supports_predict_logits": 1
+        },
+        "dataset_metadata": {
+          "split_name": "validation",
+          "n_samples": 5000,
+          "has_sample_ids": 1
+        },
+        "parameters": {
+          "temperature": 1.1427996197022
+        },
+        "related_recommendation_ids": [],
+        "related_issue_ids": [],
+        "timestamp": "2026-12-09T11:15:04.920416+00:00",
+        "before_metrics": {
+          "ece": 0.022493244170398635,
+          "adaptive_ece": 0.021657584042224568,
+          "brier_score": 0.17647397760235906,
+          "nll": 0.3565040077626806,
+          "accuracy": 0.8766
+        },
+        "after_metrics": {
+          "ece": 0.01338388925752551,
+          "adaptive_ece": 0.008832619220115493,
+          "brier_score": 0.17496559557026975,
+          "nll": 0.35231169336728146,
+          "accuracy": 0.8766
+        },
+        "warnings": [
+          "Reported before/after metrics reflect the calibration fitting split only; run verification on a disjoint held-out test split before claiming improvement."
+        ],
+        "error": null,
+        "skip_reason": null,
+        "metadata": {
+          "metrics_scope": "fitting_split_only",
+          "calibration_improvement_does_not_imply_accuracy_improvement": 1,
+          "calibration_provenance": {
+            "remediation_id": "temperature_scaling",
+            "fitted_temperature": 1.1427996197022,
+            "fitting_split_name": "validation",
+            "fitting_samples": 5000,
+            "before_fitting_nll": 0.3565040077626806,
+            "after_fitting_nll": 0.35231169336728146
+          }
+        }
+      },
+      "comparison": {
+        "outcome": "improvement_verified",
+        "verdict": "improved",
+        "evaluation_split_name": "test",
+        "fitting_split_name": null,
+        "improved_metrics": [
+          "adaptive_ece",
+          "brier_score",
+          "ece",
+          "mce",
+          "nll"
+        ],
+        "regressed_metrics": [],
+        "unchanged_metrics": [
+          "accuracy",
+          "balanced_accuracy",
+          "macro_f1",
+          "mean_entropy"
+        ],
+        "unavailable_metrics": [],
+        "meets_acceptance_criteria": 1,
+        "acceptance_failures": [],
+        "acceptance_criteria": {
+          "required_improvements": [
+            "ece"
+          ],
+          "min_improvements": {},
+          "no_regression_metrics": [
+            "accuracy"
+          ],
+          "max_regressions": {},
+          "require_no_regressions": 0
+        },
+        "fix_configuration": {},
+        "metric_deltas": {
+          "accuracy": {
+            "metric_name": "accuracy",
+            "before": 0.8732,
+            "after": 0.8732,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "adaptive_ece": {
+            "metric_name": "adaptive_ece",
+            "before": 0.02138968785405157,
+            "after": 0.008760418683290467,
+            "absolute_change": -0.012629269170761103,
+            "relative_percent_change": -59.04372825323351,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "balanced_accuracy": {
+            "metric_name": "balanced_accuracy",
+            "before": 0.8732,
+            "after": 0.8732,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "brier_score": {
+            "metric_name": "brier_score",
+            "before": 0.18628330528736115,
+            "after": 0.18532361090183258,
+            "absolute_change": -0.0009596943855285645,
+            "relative_percent_change": -0.5151800286387109,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "ece": {
+            "metric_name": "ece",
+            "before": 0.02137148990333077,
+            "after": 0.008568444855511224,
+            "absolute_change": -0.012803045047819544,
+            "relative_percent_change": -59.907124424788826,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "macro_f1": {
+            "metric_name": "macro_f1",
+            "before": 0.8729686240196639,
+            "after": 0.8729686240196639,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "mce": {
+            "metric_name": "mce",
+            "before": 0.11304364246981485,
+            "after": 0.10469827898170636,
+            "absolute_change": -0.008345363488108493,
+            "relative_percent_change": -7.382426207946094,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "mean_entropy": {
+            "metric_name": "mean_entropy",
+            "before": 0.3058592677116394,
+            "after": 0.3659383952617645,
+            "absolute_change": 0.06007912755012512,
+            "relative_percent_change": 19.642735693321228,
+            "higher_is_better": null,
+            "outcome": "changed"
+          },
+          "nll": {
+            "metric_name": "nll",
+            "before": 0.38231733441352844,
+            "after": 0.3764755427837372,
+            "absolute_change": -0.00584179162979126,
+            "relative_percent_change": -1.5279954906445763,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          }
+        },
+        "original_metrics": {
+          "accuracy": 0.8732,
+          "balanced_accuracy": 0.8732,
+          "macro_f1": 0.8729686240196639,
+          "brier_score": 0.18628330528736115,
+          "ece": 0.02137148990333077,
+          "adaptive_ece": 0.02138968785405157,
+          "mean_entropy": 0.3058592677116394,
+          "nll": 0.38231733441352844,
+          "mce": 0.11304364246981485
+        },
+        "remediated_metrics": {
+          "accuracy": 0.8732,
+          "balanced_accuracy": 0.8732,
+          "macro_f1": 0.8729686240196639,
+          "brier_score": 0.18532361090183258,
+          "ece": 0.008568444855511224,
+          "adaptive_ece": 0.008760418683290467,
+          "mean_entropy": 0.3659383952617645,
+          "nll": 0.3764755427837372,
+          "mce": 0.10469827898170636
+        },
+        "remediation_summary": {},
+        "reproducibility": {
+          "generated_at": "2026-12-09T11:15:06.305549+00:00",
+          "trustbench_version": "0.3.0",
+          "seed": 42,
+          "evaluation_split_name": "test",
+          "fitting_split_name": null,
+          "dataset_fingerprint": "f260230171fbcdda2b549c23c781c550d37a752bb6de1df0e87cb8de4fbdb6f6",
+          "total_samples": 10000,
+          "environment": {
+            "python_version": "3.11.16",
+            "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "git_commit": "1ac64b489ef7c3f43d4e02ffc91c1b4c02992bf3",
+            "torch_version": "2.14.1+cu130",
+            "cuda_available": "True",
+            "cuda_device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+          }
+        },
+        "summary_notes": [
+          "Calibration improved without changing classification accuracy (calibration-only improvement)."
+        ],
+        "warnings": [],
+        "metadata": {
+          "total_samples": 10000,
+          "calibration_only_improvement": 1,
+          "min_delta": 0.0001
+        }
+      }
+    },
+    "pnasnet_b": {
+      "baseline": {
+        "classification": {
+          "accuracy": 0.9085,
+          "balanced_accuracy": 0.9084999999999999,
+          "macro_f1": 0.9088489980939627,
+          "micro_f1": 0.9085,
+          "weighted_f1": 0.9088489980939627,
+          "macro_precision": 0.9093882636460429,
+          "micro_precision": 0.9085,
+          "weighted_precision": 0.9093882636460429,
+          "macro_recall": 0.9084999999999999,
+          "micro_recall": 0.9085,
+          "weighted_recall": 0.9085,
+          "per_class": {
+            "class_0": {
+              "precision": 0.9221311475409836,
+              "recall": 0.9,
+              "f1": 0.9109311740890689,
+              "support": 1000
+            },
+            "class_1": {
+              "precision": 0.9503475670307845,
+              "recall": 0.957,
+              "f1": 0.953662182361734,
+              "support": 1000
+            },
+            "class_2": {
+              "precision": 0.8902316213494461,
+              "recall": 0.884,
+              "f1": 0.8871048670346212,
+              "support": 1000
+            },
+            "class_3": {
+              "precision": 0.7946513849092646,
+              "recall": 0.832,
+              "f1": 0.8128969223253542,
+              "support": 1000
+            },
+            "class_4": {
+              "precision": 0.9215086646279307,
+              "recall": 0.904,
+              "f1": 0.9126703685007572,
+              "support": 1000
+            },
+            "class_5": {
+              "precision": 0.8388349514563107,
+              "recall": 0.864,
+              "f1": 0.8512315270935961,
+              "support": 1000
+            },
+            "class_6": {
+              "precision": 0.933933933933934,
+              "recall": 0.933,
+              "f1": 0.9334667333666833,
+              "support": 1000
+            },
+            "class_7": {
+              "precision": 0.9441056910569106,
+              "recall": 0.929,
+              "f1": 0.936491935483871,
+              "support": 1000
+            },
+            "class_8": {
+              "precision": 0.9525731584258325,
+              "recall": 0.944,
+              "f1": 0.9482672024108488,
+              "support": 1000
+            },
+            "class_9": {
+              "precision": 0.9455645161290323,
+              "recall": 0.938,
+              "f1": 0.9417670682730924,
+              "support": 1000
+            }
+          }
+        },
+        "calibration": {
+          "brier_score": 0.13902057707309723,
+          "ece": 0.03911358684450385,
+          "adaptive_ece": 0.0388416521370411,
+          "mce": 0.7502649575471878,
+          "nll": 0.30793407559394836,
+          "bin_confidences": [
+            0.0,
+            0.0,
+            0.0,
+            0.2497350424528122,
+            0.31281670928001404,
+            0.37269842624664307,
+            0.4353075623512268,
+            0.5053108930587769,
+            0.5680675506591797,
+            0.6347452998161316,
+            0.7013130187988281,
+            0.7695509791374207,
+            0.8340721726417542,
+            0.9032889008522034,
+            0.9945128560066223
+          ],
+          "bin_accuracies": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.35714285714285715,
+            0.3111111111111111,
+            0.3076923076923077,
+            0.43661971830985913,
+            0.4742268041237113,
+            0.5574712643678161,
+            0.56,
+            0.6134453781512605,
+            0.7008547008547008,
+            0.7505720823798627,
+            0.9732736727536583
+          ],
+          "bin_counts": [
+            0,
+            0,
+            0,
+            1,
+            14,
+            45,
+            52,
+            142,
+            194,
+            174,
+            200,
+            238,
+            234,
+            437,
+            8269
+          ]
+        },
+        "uncertainty": {
+          "mean_entropy": 0.15052412450313568,
+          "std_entropy": 0.2958965599536896,
+          "min_entropy": 1.0136153832718264e-05,
+          "max_entropy": 1.7941370010375977,
+          "median_entropy": 0.010360997170209885,
+          "mean_max_probability": 0.9473394751548767
+        },
+        "error_detection": {
+          "error_count": 915,
+          "total_samples": 10000,
+          "error_rate": 0.0915,
+          "max_softmax_probability": {
+            "auroc": 0.913819031550836,
+            "auprc": 0.48424578027155957,
+            "fpr_at_95_tpr": 0.28871766648321406,
+            "detection_error": 0.1484299767526488,
+            "detection_accuracy": 0.8515700232473512,
+            "highest_confidence_error_rate": 0.001,
+            "lowest_confidence_error_rate": 0.491
+          },
+          "predictive_entropy": {
+            "auroc": 0.9130348168932757,
+            "auprc": 0.47389017145552115,
+            "fpr_at_95_tpr": 0.29135938359933955,
+            "detection_error": 0.15060404016709222,
+            "detection_accuracy": 0.8493959598329077,
+            "highest_confidence_error_rate": 0.001,
+            "lowest_confidence_error_rate": 0.477
+          },
+          "energy_score": {
+            "auroc": 0.8675728622511736,
+            "auprc": 0.3855595761406345,
+            "fpr_at_95_tpr": 0.48662630709961474,
+            "detection_error": 0.19810412287112306,
+            "detection_accuracy": 0.8018958771288769,
+            "highest_confidence_error_rate": 0.004,
+            "lowest_confidence_error_rate": 0.417
+          }
+        },
+        "selective_prediction": {
+          "max_softmax_probability": {
+            "curve": [
+              {
+                "coverage": 1.0,
+                "retained_fraction": 1.0,
+                "samples_retained": 10000,
+                "threshold": 0.2497350424528122,
+                "error_rate": 0.0915,
+                "accuracy": 0.9085
+              },
+              {
+                "coverage": 0.9,
+                "retained_fraction": 0.9,
+                "samples_retained": 9000,
+                "threshold": 0.7895270586013794,
+                "error_rate": 0.04711111111111111,
+                "accuracy": 0.9528888888888889
+              },
+              {
+                "coverage": 0.8,
+                "retained_fraction": 0.8,
+                "samples_retained": 8000,
+                "threshold": 0.9569054245948792,
+                "error_rate": 0.021625,
+                "accuracy": 0.978375
+              },
+              {
+                "coverage": 0.7,
+                "retained_fraction": 0.7,
+                "samples_retained": 7000,
+                "threshold": 0.99017733335495,
+                "error_rate": 0.010714285714285714,
+                "accuracy": 0.9892857142857143
+              },
+              {
+                "coverage": 0.5,
+                "retained_fraction": 0.5,
+                "samples_retained": 5000,
+                "threshold": 0.9988042116165161,
+                "error_rate": 0.003,
+                "accuracy": 0.997
+              }
+            ],
+            "aurc": 0.013433424231139862,
+            "optimal_aurc": 0.004324559483760143,
+            "excess_aurc": 0.009108864747379718
+          },
+          "predictive_entropy": {
+            "curve": [
+              {
+                "coverage": 1.0,
+                "retained_fraction": 1.0,
+                "samples_retained": 10000,
+                "threshold": -1.7941370010375977,
+                "error_rate": 0.0915,
+                "accuracy": 0.9085
+              },
+              {
+                "coverage": 0.9,
+                "retained_fraction": 0.9,
+                "samples_retained": 9000,
+                "threshold": -0.6287122368812561,
+                "error_rate": 0.048666666666666664,
+                "accuracy": 0.9513333333333334
+              },
+              {
+                "coverage": 0.8,
+                "retained_fraction": 0.8,
+                "samples_retained": 8000,
+                "threshold": -0.20664095878601074,
+                "error_rate": 0.0225,
+                "accuracy": 0.9775
+              },
+              {
+                "coverage": 0.7,
+                "retained_fraction": 0.7,
+                "samples_retained": 7000,
+                "threshold": -0.0629737600684166,
+                "error_rate": 0.01042857142857143,
+                "accuracy": 0.9895714285714285
+              },
+              {
+                "coverage": 0.5,
+                "retained_fraction": 0.5,
+                "samples_retained": 5000,
+                "threshold": -0.010359068401157856,
+                "error_rate": 0.0028,
+                "accuracy": 0.9972
+              }
+            ],
+            "aurc": 0.0135128105938847,
+            "optimal_aurc": 0.004324559483760143,
+            "excess_aurc": 0.009188251110124557
+          }
+        }
+      },
+      "robustness": {
+        "gaussian_noise": {
+          "1": {
+            "accuracy": 0.7831,
+            "ece": 0.11034307166934015
+          },
+          "2": {
+            "accuracy": 0.2805,
+            "ece": 0.5422731335669756
+          },
+          "3": {
+            "accuracy": 0.14,
+            "ece": 0.6967490484058858
+          }
+        },
+        "gaussian_blur": {
+          "1": {
+            "accuracy": 0.8809,
+            "ece": 0.055144609495997435
+          },
+          "2": {
+            "accuracy": 0.3645,
+            "ece": 0.42677325785756115
+          },
+          "3": {
+            "accuracy": 0.2136,
+            "ece": 0.44168054514229294
+          }
+        },
+        "brightness": {
+          "1": {
+            "accuracy": 0.9021,
+            "ece": 0.043411966502666516
+          },
+          "2": {
+            "accuracy": 0.8918,
+            "ece": 0.04660301467180249
+          },
+          "3": {
+            "accuracy": 0.8534,
+            "ece": 0.06245122579634188
+          }
+        },
+        "contrast": {
+          "1": {
+            "accuracy": 0.9044,
+            "ece": 0.04064087440967558
+          },
+          "2": {
+            "accuracy": 0.8852,
+            "ece": 0.050760631470382234
+          },
+          "3": {
+            "accuracy": 0.8138,
+            "ece": 0.08745026815384627
+          }
+        }
+      },
+      "diagnosis": [],
+      "recommendations": [],
+      "remediation": {
+        "remediation_id": "temperature_scaling",
+        "strategy_id": "temperature_scaling_strategy",
+        "status": "success",
+        "approved": 1,
+        "original_model_preserved": 1,
+        "remediated_model_type": "trustbench.remediation.strategies.temperature_scaling.TemperatureScaledModelAdapter",
+        "model_identity": {
+          "model_class": "trustbench.models.pytorch.PyTorchModelAdapter",
+          "instance_id": 140309775721744,
+          "num_classes": 10,
+          "supports_predict_proba": 1,
+          "supports_predict_logits": 1
+        },
+        "dataset_metadata": {
+          "split_name": "validation",
+          "n_samples": 5000,
+          "has_sample_ids": 1
+        },
+        "parameters": {
+          "temperature": 1.3988311657601946
+        },
+        "related_recommendation_ids": [],
+        "related_issue_ids": [],
+        "timestamp": "2026-12-09T11:15:22.381238+00:00",
+        "before_metrics": {
+          "ece": 0.03150940794151137,
+          "adaptive_ece": 0.0315030099088618,
+          "brier_score": 0.1265911775467353,
+          "nll": 0.28208067628356076,
+          "accuracy": 0.919
+        },
+        "after_metrics": {
+          "ece": 0.00719489320754799,
+          "adaptive_ece": 0.00559206596388524,
+          "brier_score": 0.12203674582622907,
+          "nll": 0.2578578513176287,
+          "accuracy": 0.919
+        },
+        "warnings": [
+          "Reported before/after metrics reflect the calibration fitting split only; run verification on a disjoint held-out test split before claiming improvement."
+        ],
+        "error": null,
+        "skip_reason": null,
+        "metadata": {
+          "metrics_scope": "fitting_split_only",
+          "calibration_improvement_does_not_imply_accuracy_improvement": 1,
+          "calibration_provenance": {
+            "remediation_id": "temperature_scaling",
+            "fitted_temperature": 1.3988311657601946,
+            "fitting_split_name": "validation",
+            "fitting_samples": 5000,
+            "before_fitting_nll": 0.28208067628356076,
+            "after_fitting_nll": 0.2578578513176287
+          }
+        }
+      },
+      "comparison": {
+        "outcome": "improvement_verified",
+        "verdict": "improved",
+        "evaluation_split_name": "test",
+        "fitting_split_name": null,
+        "improved_metrics": [
+          "adaptive_ece",
+          "brier_score",
+          "ece",
+          "mce",
+          "nll"
+        ],
+        "regressed_metrics": [],
+        "unchanged_metrics": [
+          "accuracy",
+          "balanced_accuracy",
+          "macro_f1",
+          "mean_entropy"
+        ],
+        "unavailable_metrics": [],
+        "meets_acceptance_criteria": 1,
+        "acceptance_failures": [],
+        "acceptance_criteria": {
+          "required_improvements": [
+            "ece"
+          ],
+          "min_improvements": {},
+          "no_regression_metrics": [
+            "accuracy"
+          ],
+          "max_regressions": {},
+          "require_no_regressions": 0
+        },
+        "fix_configuration": {},
+        "metric_deltas": {
+          "accuracy": {
+            "metric_name": "accuracy",
+            "before": 0.9085,
+            "after": 0.9085,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "adaptive_ece": {
+            "metric_name": "adaptive_ece",
+            "before": 0.0388416521370411,
+            "after": 0.010197227379679685,
+            "absolute_change": -0.02864442475736141,
+            "relative_percent_change": -73.74666931339111,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "balanced_accuracy": {
+            "metric_name": "balanced_accuracy",
+            "before": 0.9084999999999999,
+            "after": 0.9084999999999999,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "brier_score": {
+            "metric_name": "brier_score",
+            "before": 0.13902057707309723,
+            "after": 0.13369716703891754,
+            "absolute_change": -0.0053234100341796875,
+            "relative_percent_change": -3.829224526510655,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "ece": {
+            "metric_name": "ece",
+            "before": 0.03911358684450385,
+            "after": 0.009166686317324648,
+            "absolute_change": -0.0299469005271792,
+            "relative_percent_change": -76.56393325990064,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "macro_f1": {
+            "metric_name": "macro_f1",
+            "before": 0.9088489980939627,
+            "after": 0.9088489980939627,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "mce": {
+            "metric_name": "mce",
+            "before": 0.7502649575471878,
+            "after": 0.2523166090250015,
+            "absolute_change": -0.4979483485221863,
+            "relative_percent_change": -66.36966627764538,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "mean_entropy": {
+            "metric_name": "mean_entropy",
+            "before": 0.15052412450313568,
+            "after": 0.2661433517932892,
+            "absolute_change": 0.1156192272901535,
+            "relative_percent_change": 76.81109434902905,
+            "higher_is_better": null,
+            "outcome": "changed"
+          },
+          "nll": {
+            "metric_name": "nll",
+            "before": 0.30793407559394836,
+            "after": 0.278352826833725,
+            "absolute_change": -0.02958124876022339,
+            "relative_percent_change": -9.606357693011592,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          }
+        },
+        "original_metrics": {
+          "accuracy": 0.9085,
+          "balanced_accuracy": 0.9084999999999999,
+          "macro_f1": 0.9088489980939627,
+          "brier_score": 0.13902057707309723,
+          "ece": 0.03911358684450385,
+          "adaptive_ece": 0.0388416521370411,
+          "mean_entropy": 0.15052412450313568,
+          "nll": 0.30793407559394836,
+          "mce": 0.7502649575471878
+        },
+        "remediated_metrics": {
+          "accuracy": 0.9085,
+          "balanced_accuracy": 0.9084999999999999,
+          "macro_f1": 0.9088489980939627,
+          "brier_score": 0.13369716703891754,
+          "ece": 0.009166686317324648,
+          "adaptive_ece": 0.010197227379679685,
+          "mean_entropy": 0.2661433517932892,
+          "nll": 0.278352826833725,
+          "mce": 0.2523166090250015
+        },
+        "remediation_summary": {},
+        "reproducibility": {
+          "generated_at": "2026-12-09T11:15:32.207610+00:00",
+          "trustbench_version": "0.3.0",
+          "seed": 42,
+          "evaluation_split_name": "test",
+          "fitting_split_name": null,
+          "dataset_fingerprint": "f260230171fbcdda2b549c23c781c550d37a752bb6de1df0e87cb8de4fbdb6f6",
+          "total_samples": 10000,
+          "environment": {
+            "python_version": "3.11.16",
+            "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "git_commit": "1ac64b489ef7c3f43d4e02ffc91c1b4c02992bf3",
+            "torch_version": "2.14.1+cu130",
+            "cuda_available": "True",
+            "cuda_device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+          }
+        },
+        "summary_notes": [
+          "Calibration improved without changing classification accuracy (calibration-only improvement)."
+        ],
+        "warnings": [],
+        "metadata": {
+          "total_samples": 10000,
+          "calibration_only_improvement": 1,
+          "min_delta": 0.0001
+        }
+      }
+    },
+    "shufflenet_g3": {
+      "baseline": {
+        "classification": {
+          "accuracy": 0.8984,
+          "balanced_accuracy": 0.8984000000000002,
+          "macro_f1": 0.8983187658568385,
+          "micro_f1": 0.8984,
+          "weighted_f1": 0.8983187658568385,
+          "macro_precision": 0.8987190307503333,
+          "micro_precision": 0.8984,
+          "weighted_precision": 0.8987190307503333,
+          "macro_recall": 0.8984000000000002,
+          "micro_recall": 0.8984,
+          "weighted_recall": 0.8984,
+          "per_class": {
+            "class_0": {
+              "precision": 0.9260823653643083,
+              "recall": 0.877,
+              "f1": 0.9008731381612738,
+              "support": 1000
+            },
+            "class_1": {
+              "precision": 0.9512437810945273,
+              "recall": 0.956,
+              "f1": 0.9536159600997506,
+              "support": 1000
+            },
+            "class_2": {
+              "precision": 0.8774259448416751,
+              "recall": 0.859,
+              "f1": 0.8681152097018696,
+              "support": 1000
+            },
+            "class_3": {
+              "precision": 0.8010362694300518,
+              "recall": 0.773,
+              "f1": 0.7867684478371502,
+              "support": 1000
+            },
+            "class_4": {
+              "precision": 0.8809980806142035,
+              "recall": 0.918,
+              "f1": 0.8991185112634672,
+              "support": 1000
+            },
+            "class_5": {
+              "precision": 0.8102466793168881,
+              "recall": 0.854,
+              "f1": 0.8315481986368062,
+              "support": 1000
+            },
+            "class_6": {
+              "precision": 0.935,
+              "recall": 0.935,
+              "f1": 0.935,
+              "support": 1000
+            },
+            "class_7": {
+              "precision": 0.9473140495867769,
+              "recall": 0.917,
+              "f1": 0.931910569105691,
+              "support": 1000
+            },
+            "class_8": {
+              "precision": 0.9323529411764706,
+              "recall": 0.951,
+              "f1": 0.9415841584158415,
+              "support": 1000
+            },
+            "class_9": {
+              "precision": 0.9254901960784314,
+              "recall": 0.944,
+              "f1": 0.9346534653465347,
+              "support": 1000
+            }
+          }
+        },
+        "calibration": {
+          "brier_score": 0.15067768096923828,
+          "ece": 0.03313857954442498,
+          "adaptive_ece": 0.03316790816187857,
+          "mce": 0.24257659912109375,
+          "nll": 0.3136875629425049,
+          "bin_confidences": [
+            0.0,
+            0.0,
+            0.0,
+            0.24257659912109375,
+            0.3116704821586609,
+            0.3714309334754944,
+            0.4382251799106598,
+            0.5025340914726257,
+            0.5665903091430664,
+            0.6320794224739075,
+            0.7001421451568604,
+            0.7687135338783264,
+            0.8358966708183289,
+            0.9034945368766785,
+            0.993176281452179
+          ],
+          "bin_accuracies": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.3055555555555556,
+            0.3894736842105263,
+            0.458128078817734,
+            0.510548523206751,
+            0.5373831775700935,
+            0.5866141732283464,
+            0.6592356687898089,
+            0.7191011235955056,
+            0.8109452736318408,
+            0.9774622199062012
+          ],
+          "bin_counts": [
+            0,
+            0,
+            0,
+            2,
+            10,
+            36,
+            95,
+            203,
+            237,
+            214,
+            254,
+            314,
+            356,
+            603,
+            7676
+          ]
+        },
+        "uncertainty": {
+          "mean_entropy": 0.19209575653076172,
+          "std_entropy": 0.32427412271499634,
+          "min_entropy": 7.720124095556002e-09,
+          "max_entropy": 2.0800905227661133,
+          "median_entropy": 0.01796795427799225,
+          "mean_max_probability": 0.9315385818481445
+        },
+        "error_detection": {
+          "error_count": 1016,
+          "total_samples": 10000,
+          "error_rate": 0.1016,
+          "max_softmax_probability": {
+            "auroc": 0.9088506973902861,
+            "auprc": 0.4863489749344865,
+            "fpr_at_95_tpr": 0.29096170970614427,
+            "detection_error": 0.16112239782360244,
+            "detection_accuracy": 0.8388776021763975,
+            "highest_confidence_error_rate": 0.0,
+            "lowest_confidence_error_rate": 0.498
+          },
+          "predictive_entropy": {
+            "auroc": 0.9078379060587151,
+            "auprc": 0.4793533475529344,
+            "fpr_at_95_tpr": 0.28728851291184326,
+            "detection_error": 0.16241998022731577,
+            "detection_accuracy": 0.8375800197726843,
+            "highest_confidence_error_rate": 0.0,
+            "lowest_confidence_error_rate": 0.48
+          },
+          "energy_score": {
+            "auroc": 0.8513515497367148,
+            "auprc": 0.37085204112416814,
+            "fpr_at_95_tpr": 0.46148708815672307,
+            "detection_error": 0.22318987035569796,
+            "detection_accuracy": 0.7768101296443021,
+            "highest_confidence_error_rate": 0.0,
+            "lowest_confidence_error_rate": 0.403
+          }
+        },
+        "selective_prediction": {
+          "max_softmax_probability": {
+            "curve": [
+              {
+                "coverage": 1.0,
+                "retained_fraction": 1.0,
+                "samples_retained": 10000,
+                "threshold": 0.22654539346694946,
+                "error_rate": 0.1016,
+                "accuracy": 0.8984
+              },
+              {
+                "coverage": 0.9,
+                "retained_fraction": 0.9,
+                "samples_retained": 9000,
+                "threshold": 0.7174328565597534,
+                "error_rate": 0.057555555555555554,
+                "accuracy": 0.9424444444444444
+              },
+              {
+                "coverage": 0.8,
+                "retained_fraction": 0.8,
+                "samples_retained": 8000,
+                "threshold": 0.9031859040260315,
+                "error_rate": 0.028625,
+                "accuracy": 0.971375
+              },
+              {
+                "coverage": 0.7,
+                "retained_fraction": 0.7,
+                "samples_retained": 7000,
+                "threshold": 0.9724594354629517,
+                "error_rate": 0.014,
+                "accuracy": 0.986
+              },
+              {
+                "coverage": 0.5,
+                "retained_fraction": 0.5,
+                "samples_retained": 5000,
+                "threshold": 0.9976982474327087,
+                "error_rate": 0.0018,
+                "accuracy": 0.9982
+              }
+            ],
+            "aurc": 0.015673892999642555,
+            "optimal_aurc": 0.0053506156198711,
+            "excess_aurc": 0.010323277379771454
+          },
+          "predictive_entropy": {
+            "curve": [
+              {
+                "coverage": 1.0,
+                "retained_fraction": 1.0,
+                "samples_retained": 10000,
+                "threshold": -2.0800905227661133,
+                "error_rate": 0.1016,
+                "accuracy": 0.8984
+              },
+              {
+                "coverage": 0.9,
+                "retained_fraction": 0.9,
+                "samples_retained": 9000,
+                "threshold": -0.7128170728683472,
+                "error_rate": 0.059555555555555556,
+                "accuracy": 0.9404444444444444
+              },
+              {
+                "coverage": 0.8,
+                "retained_fraction": 0.8,
+                "samples_retained": 8000,
+                "threshold": -0.371059387922287,
+                "error_rate": 0.027875,
+                "accuracy": 0.972125
+              },
+              {
+                "coverage": 0.7,
+                "retained_fraction": 0.7,
+                "samples_retained": 7000,
+                "threshold": -0.14247046411037445,
+                "error_rate": 0.013857142857142858,
+                "accuracy": 0.9861428571428571
+              },
+              {
+                "coverage": 0.5,
+                "retained_fraction": 0.5,
+                "samples_retained": 5000,
+                "threshold": -0.017964262515306473,
+                "error_rate": 0.0018,
+                "accuracy": 0.9982
+              }
+            ],
+            "aurc": 0.015775238922413257,
+            "optimal_aurc": 0.0053506156198711,
+            "excess_aurc": 0.010424623302542157
+          }
+        }
+      },
+      "robustness": {
+        "gaussian_noise": {
+          "1": {
+            "accuracy": 0.8027,
+            "ece": 0.09033841933012007
+          },
+          "2": {
+            "accuracy": 0.3757,
+            "ece": 0.4025866340771318
+          },
+          "3": {
+            "accuracy": 0.1783,
+            "ece": 0.5179630877599121
+          }
+        },
+        "gaussian_blur": {
+          "1": {
+            "accuracy": 0.873,
+            "ece": 0.041976487711072
+          },
+          "2": {
+            "accuracy": 0.4543,
+            "ece": 0.31308100783526893
+          },
+          "3": {
+            "accuracy": 0.2254,
+            "ece": 0.52130540124923
+          }
+        },
+        "brightness": {
+          "1": {
+            "accuracy": 0.8927,
+            "ece": 0.03380043274760242
+          },
+          "2": {
+            "accuracy": 0.8716,
+            "ece": 0.03725619966089726
+          },
+          "3": {
+            "accuracy": 0.7922,
+            "ece": 0.06665309189856053
+          }
+        },
+        "contrast": {
+          "1": {
+            "accuracy": 0.8943,
+            "ece": 0.032551960271596896
+          },
+          "2": {
+            "accuracy": 0.8648,
+            "ece": 0.04177680433690545
+          },
+          "3": {
+            "accuracy": 0.7506,
+            "ece": 0.08481981928646563
+          }
+        }
+      },
+      "diagnosis": [],
+      "recommendations": [],
+      "remediation": {
+        "remediation_id": "temperature_scaling",
+        "strategy_id": "temperature_scaling_strategy",
+        "status": "success",
+        "approved": 1,
+        "original_model_preserved": 1,
+        "remediated_model_type": "trustbench.remediation.strategies.temperature_scaling.TemperatureScaledModelAdapter",
+        "model_identity": {
+          "model_class": "trustbench.models.pytorch.PyTorchModelAdapter",
+          "instance_id": 140309807485712,
+          "num_classes": 10,
+          "supports_predict_proba": 1,
+          "supports_predict_logits": 1
+        },
+        "dataset_metadata": {
+          "split_name": "validation",
+          "n_samples": 5000,
+          "has_sample_ids": 1
+        },
+        "parameters": {
+          "temperature": 1.3357704222815767
+        },
+        "related_recommendation_ids": [],
+        "related_issue_ids": [],
+        "timestamp": "2026-12-09T11:16:39.320278+00:00",
+        "before_metrics": {
+          "ece": 0.023681855414683723,
+          "adaptive_ece": 0.02235074714644914,
+          "brier_score": 0.13686337695704187,
+          "nll": 0.29731404754848,
+          "accuracy": 0.9114
+        },
+        "after_metrics": {
+          "ece": 0.010586361292711025,
+          "adaptive_ece": 0.010102337207433948,
+          "brier_score": 0.135162129962333,
+          "nll": 0.280958967917095,
+          "accuracy": 0.9114
+        },
+        "warnings": [
+          "Reported before/after metrics reflect the calibration fitting split only; run verification on a disjoint held-out test split before claiming improvement."
+        ],
+        "error": null,
+        "skip_reason": null,
+        "metadata": {
+          "metrics_scope": "fitting_split_only",
+          "calibration_improvement_does_not_imply_accuracy_improvement": 1,
+          "calibration_provenance": {
+            "remediation_id": "temperature_scaling",
+            "fitted_temperature": 1.3357704222815767,
+            "fitting_split_name": "validation",
+            "fitting_samples": 5000,
+            "before_fitting_nll": 0.29731404754848,
+            "after_fitting_nll": 0.280958967917095
+          }
+        }
+      },
+      "comparison": {
+        "outcome": "improvement_verified",
+        "verdict": "improved",
+        "evaluation_split_name": "test",
+        "fitting_split_name": null,
+        "improved_metrics": [
+          "adaptive_ece",
+          "brier_score",
+          "ece",
+          "mce",
+          "nll"
+        ],
+        "regressed_metrics": [],
+        "unchanged_metrics": [
+          "accuracy",
+          "balanced_accuracy",
+          "macro_f1",
+          "mean_entropy"
+        ],
+        "unavailable_metrics": [],
+        "meets_acceptance_criteria": 1,
+        "acceptance_failures": [],
+        "acceptance_criteria": {
+          "required_improvements": [
+            "ece"
+          ],
+          "min_improvements": {},
+          "no_regression_metrics": [
+            "accuracy"
+          ],
+          "max_regressions": {},
+          "require_no_regressions": 0
+        },
+        "fix_configuration": {},
+        "metric_deltas": {
+          "accuracy": {
+            "metric_name": "accuracy",
+            "before": 0.8984,
+            "after": 0.8984,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "adaptive_ece": {
+            "metric_name": "adaptive_ece",
+            "before": 0.03316790816187857,
+            "after": 0.00674356731772422,
+            "absolute_change": -0.026424340844154348,
+            "relative_percent_change": -79.66839728085439,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "balanced_accuracy": {
+            "metric_name": "balanced_accuracy",
+            "before": 0.8984000000000002,
+            "after": 0.8984000000000002,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "brier_score": {
+            "metric_name": "brier_score",
+            "before": 0.15067768096923828,
+            "after": 0.1469343900680542,
+            "absolute_change": -0.003743290901184082,
+            "relative_percent_change": -2.484303499433534,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "ece": {
+            "metric_name": "ece",
+            "before": 0.03313857954442498,
+            "after": 0.005831005969643589,
+            "absolute_change": -0.02730757357478139,
+            "relative_percent_change": -82.40417649215578,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "macro_f1": {
+            "metric_name": "macro_f1",
+            "before": 0.8983187658568385,
+            "after": 0.8983187658568385,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "mce": {
+            "metric_name": "mce",
+            "before": 0.24257659912109375,
+            "after": 0.23002266883850098,
+            "absolute_change": -0.012553930282592773,
+            "relative_percent_change": -5.175243749017141,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "mean_entropy": {
+            "metric_name": "mean_entropy",
+            "before": 0.19209575653076172,
+            "after": 0.29021552205085754,
+            "absolute_change": 0.09811976552009583,
+            "relative_percent_change": 51.07857002785128,
+            "higher_is_better": null,
+            "outcome": "changed"
+          },
+          "nll": {
+            "metric_name": "nll",
+            "before": 0.3136875629425049,
+            "after": 0.2950534522533417,
+            "absolute_change": -0.018634110689163208,
+            "relative_percent_change": -5.9403409285240345,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          }
+        },
+        "original_metrics": {
+          "accuracy": 0.8984,
+          "balanced_accuracy": 0.8984000000000002,
+          "macro_f1": 0.8983187658568385,
+          "brier_score": 0.15067768096923828,
+          "ece": 0.03313857954442498,
+          "adaptive_ece": 0.03316790816187857,
+          "mean_entropy": 0.19209575653076172,
+          "nll": 0.3136875629425049,
+          "mce": 0.24257659912109375
+        },
+        "remediated_metrics": {
+          "accuracy": 0.8984,
+          "balanced_accuracy": 0.8984000000000002,
+          "macro_f1": 0.8983187658568385,
+          "brier_score": 0.1469343900680542,
+          "ece": 0.005831005969643589,
+          "adaptive_ece": 0.00674356731772422,
+          "mean_entropy": 0.29021552205085754,
+          "nll": 0.2950534522533417,
+          "mce": 0.23002266883850098
+        },
+        "remediation_summary": {},
+        "reproducibility": {
+          "generated_at": "2026-12-09T11:16:43.813078+00:00",
+          "trustbench_version": "0.3.0",
+          "seed": 42,
+          "evaluation_split_name": "test",
+          "fitting_split_name": null,
+          "dataset_fingerprint": "f260230171fbcdda2b549c23c781c550d37a752bb6de1df0e87cb8de4fbdb6f6",
+          "total_samples": 10000,
+          "environment": {
+            "python_version": "3.11.16",
+            "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "git_commit": "1ac64b489ef7c3f43d4e02ffc91c1b4c02992bf3",
+            "torch_version": "2.14.1+cu130",
+            "cuda_available": "True",
+            "cuda_device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+          }
+        },
+        "summary_notes": [
+          "Calibration improved without changing classification accuracy (calibration-only improvement)."
+        ],
+        "warnings": [],
+        "metadata": {
+          "total_samples": 10000,
+          "calibration_only_improvement": 1,
+          "min_delta": 0.0001
+        }
+      }
+    },
+    "lenet": {
+      "baseline": {
+        "classification": {
+          "accuracy": 0.7217,
+          "balanced_accuracy": 0.7217,
+          "macro_f1": 0.7204172636741385,
+          "micro_f1": 0.7217,
+          "weighted_f1": 0.7204172636741383,
+          "macro_precision": 0.7196350525305413,
+          "micro_precision": 0.7217,
+          "weighted_precision": 0.7196350525305413,
+          "macro_recall": 0.7217,
+          "micro_recall": 0.7217,
+          "weighted_recall": 0.7217,
+          "per_class": {
+            "class_0": {
+              "precision": 0.7475728155339806,
+              "recall": 0.77,
+              "f1": 0.7586206896551724,
+              "support": 1000
+            },
+            "class_1": {
+              "precision": 0.8207282913165266,
+              "recall": 0.879,
+              "f1": 0.8488652824722356,
+              "support": 1000
+            },
+            "class_2": {
+              "precision": 0.6261491317671093,
+              "recall": 0.613,
+              "f1": 0.6195048004042446,
+              "support": 1000
+            },
+            "class_3": {
+              "precision": 0.5262605042016807,
+              "recall": 0.501,
+              "f1": 0.5133196721311475,
+              "support": 1000
+            },
+            "class_4": {
+              "precision": 0.7034764826175869,
+              "recall": 0.688,
+              "f1": 0.6956521739130435,
+              "support": 1000
+            },
+            "class_5": {
+              "precision": 0.6278350515463917,
+              "recall": 0.609,
+              "f1": 0.6182741116751269,
+              "support": 1000
+            },
+            "class_6": {
+              "precision": 0.7469194312796209,
+              "recall": 0.788,
+              "f1": 0.7669099756690998,
+              "support": 1000
+            },
+            "class_7": {
+              "precision": 0.7637637637637638,
+              "recall": 0.763,
+              "f1": 0.7633816908454227,
+              "support": 1000
+            },
+            "class_8": {
+              "precision": 0.8221105527638191,
+              "recall": 0.818,
+              "f1": 0.8200501253132833,
+              "support": 1000
+            },
+            "class_9": {
+              "precision": 0.811534500514933,
+              "recall": 0.788,
+              "f1": 0.7995941146626078,
+              "support": 1000
+            }
+          }
+        },
+        "calibration": {
+          "brier_score": 0.38331854343414307,
+          "ece": 0.011600304089486617,
+          "adaptive_ece": 0.011524669933319076,
+          "mce": 0.11969027221202849,
+          "nll": 0.8085053563117981,
+          "bin_confidences": [
+            0.0,
+            0.0,
+            0.1803097277879715,
+            0.2432190328836441,
+            0.3049328625202179,
+            0.36764034628868103,
+            0.4342866539955139,
+            0.49984756112098694,
+            0.56686931848526,
+            0.6335446834564209,
+            0.6992874145507812,
+            0.7671456933021545,
+            0.8338445425033569,
+            0.9028298854827881,
+            0.9796182513237
+          ],
+          "bin_accuracies": [
+            0.0,
+            0.0,
+            0.3,
+            0.271523178807947,
+            0.3358024691358025,
+            0.3993231810490694,
+            0.42618384401114207,
+            0.5243589743589744,
+            0.5539473684210526,
+            0.6177325581395349,
+            0.723994452149792,
+            0.7642956764295676,
+            0.8267195767195767,
+            0.8963730569948186,
+            0.9788166544923301
+          ],
+          "bin_counts": [
+            0,
+            0,
+            10,
+            151,
+            405,
+            591,
+            718,
+            780,
+            760,
+            688,
+            721,
+            717,
+            756,
+            965,
+            2738
+          ]
+        },
+        "uncertainty": {
+          "mean_entropy": 0.8015849590301514,
+          "std_entropy": 0.5677126049995422,
+          "min_entropy": 1.4158274098008405e-05,
+          "max_entropy": 2.1958236694335938,
+          "median_entropy": 0.7825279235839844,
+          "mean_max_probability": 0.7185742259025574
+        },
+        "error_detection": {
+          "error_count": 2783,
+          "total_samples": 10000,
+          "error_rate": 0.2783,
+          "max_softmax_probability": {
+            "auroc": 0.8163703339287887,
+            "auprc": 0.5816748850974965,
+            "fpr_at_95_tpr": 0.5295829291949563,
+            "detection_error": 0.25268936964669647,
+            "detection_accuracy": 0.7473106303533035,
+            "highest_confidence_error_rate": 0.001,
+            "lowest_confidence_error_rate": 0.651
+          },
+          "predictive_entropy": {
+            "auroc": 0.8044305498789615,
+            "auprc": 0.5601226311862766,
+            "fpr_at_95_tpr": 0.5344325897187197,
+            "detection_error": 0.2648946017236522,
+            "detection_accuracy": 0.7351053982763478,
+            "highest_confidence_error_rate": 0.002,
+            "lowest_confidence_error_rate": 0.621
+          },
+          "energy_score": {
+            "auroc": 0.7528845908254213,
+            "auprc": 0.5064777641109985,
+            "fpr_at_95_tpr": 0.691284467230151,
+            "detection_error": 0.3039268881998033,
+            "detection_accuracy": 0.6960731118001967,
+            "highest_confidence_error_rate": 0.024,
+            "lowest_confidence_error_rate": 0.576
+          }
+        },
+        "selective_prediction": {
+          "max_softmax_probability": {
+            "curve": [
+              {
+                "coverage": 1.0,
+                "retained_fraction": 1.0,
+                "samples_retained": 10000,
+                "threshold": 0.1648685783147812,
+                "error_rate": 0.2783,
+                "accuracy": 0.7217
+              },
+              {
+                "coverage": 0.9,
+                "retained_fraction": 0.9,
+                "samples_retained": 9000,
+                "threshold": 0.3836436867713928,
+                "error_rate": 0.2368888888888889,
+                "accuracy": 0.7631111111111111
+              },
+              {
+                "coverage": 0.8,
+                "retained_fraction": 0.8,
+                "samples_retained": 8000,
+                "threshold": 0.47651407122612,
+                "error_rate": 0.1975,
+                "accuracy": 0.8025
+              },
+              {
+                "coverage": 0.7,
+                "retained_fraction": 0.7,
+                "samples_retained": 7000,
+                "threshold": 0.5636988878250122,
+                "error_rate": 0.15785714285714286,
+                "accuracy": 0.8421428571428571
+              },
+              {
+                "coverage": 0.5,
+                "retained_fraction": 0.5,
+                "samples_retained": 5000,
+                "threshold": 0.7492232918739319,
+                "error_rate": 0.0836,
+                "accuracy": 0.9164
+              }
+            ],
+            "aurc": 0.1017288042435893,
+            "optimal_aurc": 0.04293453467978411,
+            "excess_aurc": 0.058794269563805186
+          },
+          "predictive_entropy": {
+            "curve": [
+              {
+                "coverage": 1.0,
+                "retained_fraction": 1.0,
+                "samples_retained": 10000,
+                "threshold": -2.1958236694335938,
+                "error_rate": 0.2783,
+                "accuracy": 0.7217
+              },
+              {
+                "coverage": 0.9,
+                "retained_fraction": 0.9,
+                "samples_retained": 9000,
+                "threshold": -1.5854501724243164,
+                "error_rate": 0.24022222222222223,
+                "accuracy": 0.7597777777777778
+              },
+              {
+                "coverage": 0.8,
+                "retained_fraction": 0.8,
+                "samples_retained": 8000,
+                "threshold": -1.3669939041137695,
+                "error_rate": 0.20225,
+                "accuracy": 0.79775
+              },
+              {
+                "coverage": 0.7,
+                "retained_fraction": 0.7,
+                "samples_retained": 7000,
+                "threshold": -1.1734057664871216,
+                "error_rate": 0.16228571428571428,
+                "accuracy": 0.8377142857142857
+              },
+              {
+                "coverage": 0.5,
+                "retained_fraction": 0.5,
+                "samples_retained": 5000,
+                "threshold": -0.7822772860527039,
+                "error_rate": 0.094,
+                "accuracy": 0.906
+              }
+            ],
+            "aurc": 0.10565794046127754,
+            "optimal_aurc": 0.04293453467978411,
+            "excess_aurc": 0.06272340578149344
+          }
+        }
+      },
+      "robustness": {
+        "gaussian_noise": {
+          "1": {
+            "accuracy": 0.6985,
+            "ece": 0.01336403074413538
+          },
+          "2": {
+            "accuracy": 0.5206,
+            "ece": 0.1427832543283701
+          },
+          "3": {
+            "accuracy": 0.325,
+            "ece": 0.35955925799757243
+          }
+        },
+        "gaussian_blur": {
+          "1": {
+            "accuracy": 0.6898,
+            "ece": 0.0278912612438202
+          },
+          "2": {
+            "accuracy": 0.3875,
+            "ece": 0.1337691651776433
+          },
+          "3": {
+            "accuracy": 0.2714,
+            "ece": 0.22925394011735917
+          }
+        },
+        "brightness": {
+          "1": {
+            "accuracy": 0.7109,
+            "ece": 0.03089446206837893
+          },
+          "2": {
+            "accuracy": 0.6591,
+            "ece": 0.0440850602477789
+          },
+          "3": {
+            "accuracy": 0.4752,
+            "ece": 0.041963734214007856
+          }
+        },
+        "contrast": {
+          "1": {
+            "accuracy": 0.7068,
+            "ece": 0.027960564538836497
+          },
+          "2": {
+            "accuracy": 0.6427,
+            "ece": 0.028971790757775305
+          },
+          "3": {
+            "accuracy": 0.4605,
+            "ece": 0.06201247210353613
+          }
+        }
+      },
+      "diagnosis": [
+        {
+          "issue_id": "class_imbalance_diagnosis:per_class_recall_disparity",
+          "name": "Per-Class Recall Disparity",
+          "category": "class_imbalance",
+          "severity": "medium",
+          "certainty": 0.911,
+          "certainty_level": "high",
+          "explanation": "Observed substantial recall gap across classes: class 'class_3' recall=0.501 (support=1000) vs class 'class_1' recall=0.879 (disparity=0.378, threshold=0.250). This reflects an observed performance disparity rather than proof of a single root cause.",
+          "evidence": {
+            "triggered_metric": "recall_disparity",
+            "observed_recall_disparity": 0.378,
+            "recall_disparity_threshold": 0.25,
+            "min_recall_class": "class_3",
+            "min_recall_value": 0.501,
+            "min_recall_threshold": 0.4,
+            "max_recall_class": "class_1",
+            "max_recall_value": 0.879,
+            "worst_class_support": 1000,
+            "cooccurs_with_minority_support": 0,
+            "per_class_recalls": {
+              "class_0": 0.77,
+              "class_1": 0.879,
+              "class_2": 0.613,
+              "class_3": 0.501,
+              "class_4": 0.688,
+              "class_5": 0.609,
+              "class_6": 0.788,
+              "class_7": 0.763,
+              "class_8": 0.818,
+              "class_9": 0.788
+            },
+            "sample_count": 10000
+          },
+          "triggering_rule": "class_imbalance_diagnosis",
+          "possible_causes": [
+            "Low-performing classes may suffer from feature overlap with other classes, higher label noise, or greater intrinsic difficulty (hypothesis).",
+            "Decision threshold or per-class boundary calibration may under-predict the affected class even without severe frequency skew (hypothesis)."
+          ],
+          "related_recommendations": [],
+          "metadata": {},
+          "dedup_key": null
+        }
+      ],
+      "recommendations": [
+        {
+          "recommendation_id": "per_class_error_analysis",
+          "title": "Conduct Per-Class Error and Confusion Analysis",
+          "description": "Inspect confusion matrices, misclassified examples, feature separability, and label consistency for underperforming classes before modifying training weights.",
+          "related_issue_ids": [
+            "class_imbalance_diagnosis:per_class_recall_disparity"
+          ],
+          "priority": "medium",
+          "expected_benefit": "Distinguishes whether poor per-class recall is driven by class frequency skew, inter-class feature overlap, label noise, or insufficient intra-class diversity.",
+          "implementation_complexity": "low",
+          "automation_level": "manual",
+          "is_automatically_actionable": 0,
+          "requires_manual_intervention": 1,
+          "suggested_action": "Audit precision/recall and top confusion pairs for low-performing classes on validation data.",
+          "rationale": "Triggered by per-class recall disparity up to 0.378 affecting ['class_3']. Poor recall alone does not prove sample-count bias; qualitative and confusion-matrix inspection avoids misdiagnosing feature ambiguity as imbalance.",
+          "supporting_evidence": [
+            {
+              "issue_id": "class_imbalance_diagnosis:per_class_recall_disparity",
+              "issue_name": "Per-Class Recall Disparity",
+              "severity": "medium",
+              "certainty": 0.911,
+              "triggering_rule": "class_imbalance_diagnosis",
+              "evidence": {
+                "triggered_metric": "recall_disparity",
+                "observed_recall_disparity": 0.378,
+                "recall_disparity_threshold": 0.25,
+                "min_recall_class": "class_3",
+                "min_recall_value": 0.501,
+                "min_recall_threshold": 0.4,
+                "max_recall_class": "class_1",
+                "max_recall_value": 0.879,
+                "worst_class_support": 1000,
+                "cooccurs_with_minority_support": 0,
+                "per_class_recalls": {
+                  "class_0": 0.77,
+                  "class_1": 0.879,
+                  "class_2": 0.613,
+                  "class_3": 0.501,
+                  "class_4": 0.688,
+                  "class_5": 0.609,
+                  "class_6": 0.788,
+                  "class_7": 0.763,
+                  "class_8": 0.818,
+                  "class_9": 0.788
+                },
+                "sample_count": 10000
+              }
+            }
+          ],
+          "required_inputs": [
+            "validation_confusion_matrix",
+            "per_class_metrics"
+          ],
+          "potential_risks": [
+            "Diagnostic inspection alone does not alter model predictions until follow-up changes are validated."
+          ],
+          "limitations": [
+            "Requires manual review of domain examples and cannot be verified solely from aggregate accuracy."
+          ],
+          "verification_procedure": "Document error modes across affected classes and verify targeted interventions on a stratified validation split.",
+          "strategy_id": "imbalance_strategy",
+          "remediation_id": null,
+          "contradicts": [],
+          "metadata": {
+            "strategy_warnings": [
+              "Withheld class_weighting and resampling_strategy: observed recall disparity lacks accompanying class frequency imbalance evidence."
+            ]
+          }
+        }
+      ],
+      "remediation": {
+        "remediation_id": "temperature_scaling",
+        "strategy_id": "temperature_scaling_strategy",
+        "status": "success",
+        "approved": 1,
+        "original_model_preserved": 1,
+        "remediated_model_type": "trustbench.remediation.strategies.temperature_scaling.TemperatureScaledModelAdapter",
+        "model_identity": {
+          "model_class": "trustbench.models.pytorch.PyTorchModelAdapter",
+          "instance_id": 140309807550672,
+          "num_classes": 10,
+          "supports_predict_proba": 1,
+          "supports_predict_logits": 1
+        },
+        "dataset_metadata": {
+          "split_name": "validation",
+          "n_samples": 5000,
+          "has_sample_ids": 1
+        },
+        "parameters": {
+          "temperature": 0.9903732788505806
+        },
+        "related_recommendation_ids": [],
+        "related_issue_ids": [],
+        "timestamp": "2026-12-09T11:17:12.855099+00:00",
+        "before_metrics": {
+          "ece": 0.023284729709956316,
+          "adaptive_ece": 0.018847764115579528,
+          "brier_score": 0.3608602351789209,
+          "nll": 0.7780500731465412,
+          "accuracy": 0.736
+        },
+        "after_metrics": {
+          "ece": 0.023595534308772936,
+          "adaptive_ece": 0.01729136112816261,
+          "brier_score": 0.36078411487271017,
+          "nll": 0.7780143748904514,
+          "accuracy": 0.736
+        },
+        "warnings": [
+          "Reported before/after metrics reflect the calibration fitting split only; run verification on a disjoint held-out test split before claiming improvement."
+        ],
+        "error": null,
+        "skip_reason": null,
+        "metadata": {
+          "metrics_scope": "fitting_split_only",
+          "calibration_improvement_does_not_imply_accuracy_improvement": 1,
+          "calibration_provenance": {
+            "remediation_id": "temperature_scaling",
+            "fitted_temperature": 0.9903732788505806,
+            "fitting_split_name": "validation",
+            "fitting_samples": 5000,
+            "before_fitting_nll": 0.7780500731465412,
+            "after_fitting_nll": 0.7780143748904514
+          }
+        }
+      },
+      "comparison": {
+        "outcome": "partial_improvement",
+        "verdict": "mixed",
+        "evaluation_split_name": "test",
+        "fitting_split_name": null,
+        "improved_metrics": [
+          "adaptive_ece",
+          "mce"
+        ],
+        "regressed_metrics": [
+          "ece",
+          "nll"
+        ],
+        "unchanged_metrics": [
+          "accuracy",
+          "balanced_accuracy",
+          "brier_score",
+          "macro_f1",
+          "mean_entropy"
+        ],
+        "unavailable_metrics": [],
+        "meets_acceptance_criteria": 0,
+        "acceptance_failures": [
+          "Required metric 'ece' did not improve."
+        ],
+        "acceptance_criteria": {
+          "required_improvements": [
+            "ece"
+          ],
+          "min_improvements": {},
+          "no_regression_metrics": [
+            "accuracy"
+          ],
+          "max_regressions": {},
+          "require_no_regressions": 0
+        },
+        "fix_configuration": {},
+        "metric_deltas": {
+          "accuracy": {
+            "metric_name": "accuracy",
+            "before": 0.7217,
+            "after": 0.7217,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "adaptive_ece": {
+            "metric_name": "adaptive_ece",
+            "before": 0.011524669933319076,
+            "after": 0.010135805183649062,
+            "absolute_change": -0.0013888647496700136,
+            "relative_percent_change": -12.051232336421664,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "balanced_accuracy": {
+            "metric_name": "balanced_accuracy",
+            "before": 0.7217,
+            "after": 0.7217,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "brier_score": {
+            "metric_name": "brier_score",
+            "before": 0.38331854343414307,
+            "after": 0.3833045959472656,
+            "absolute_change": -1.3947486877441406e-05,
+            "relative_percent_change": -0.003638615223903898,
+            "higher_is_better": 0,
+            "outcome": "unchanged"
+          },
+          "ece": {
+            "metric_name": "ece",
+            "before": 0.011600304089486617,
+            "after": 0.013030441674590137,
+            "absolute_change": 0.001430137585103521,
+            "relative_percent_change": 12.32844909987884,
+            "higher_is_better": 0,
+            "outcome": "regressed"
+          },
+          "macro_f1": {
+            "metric_name": "macro_f1",
+            "before": 0.7204172636741385,
+            "after": 0.7204172636741385,
+            "absolute_change": 0.0,
+            "relative_percent_change": 0.0,
+            "higher_is_better": 1,
+            "outcome": "unchanged"
+          },
+          "mce": {
+            "metric_name": "mce",
+            "before": 0.11969027221202849,
+            "after": 0.11903330981731414,
+            "absolute_change": -0.0006569623947143555,
+            "relative_percent_change": -0.5488853710271141,
+            "higher_is_better": 0,
+            "outcome": "improved"
+          },
+          "mean_entropy": {
+            "metric_name": "mean_entropy",
+            "before": 0.8015849590301514,
+            "after": 0.7940665483474731,
+            "absolute_change": -0.007518410682678223,
+            "relative_percent_change": -0.9379430836345596,
+            "higher_is_better": null,
+            "outcome": "changed"
+          },
+          "nll": {
+            "metric_name": "nll",
+            "before": 0.8085053563117981,
+            "after": 0.8086091876029968,
+            "absolute_change": 0.00010383129119873047,
+            "relative_percent_change": 0.012842375178858827,
+            "higher_is_better": 0,
+            "outcome": "regressed"
+          }
+        },
+        "original_metrics": {
+          "accuracy": 0.7217,
+          "balanced_accuracy": 0.7217,
+          "macro_f1": 0.7204172636741385,
+          "brier_score": 0.38331854343414307,
+          "ece": 0.011600304089486617,
+          "adaptive_ece": 0.011524669933319076,
+          "mean_entropy": 0.8015849590301514,
+          "nll": 0.8085053563117981,
+          "mce": 0.11969027221202849
+        },
+        "remediated_metrics": {
+          "accuracy": 0.7217,
+          "balanced_accuracy": 0.7217,
+          "macro_f1": 0.7204172636741385,
+          "brier_score": 0.3833045959472656,
+          "ece": 0.013030441674590137,
+          "adaptive_ece": 0.010135805183649062,
+          "mean_entropy": 0.7940665483474731,
+          "nll": 0.8086091876029968,
+          "mce": 0.11903330981731414
+        },
+        "remediation_summary": {},
+        "reproducibility": {
+          "generated_at": "2026-12-09T11:17:13.035814+00:00",
+          "trustbench_version": "0.3.0",
+          "seed": 42,
+          "evaluation_split_name": "test",
+          "fitting_split_name": null,
+          "dataset_fingerprint": "f260230171fbcdda2b549c23c781c550d37a752bb6de1df0e87cb8de4fbdb6f6",
+          "total_samples": 10000,
+          "environment": {
+            "python_version": "3.11.16",
+            "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "git_commit": "1ac64b489ef7c3f43d4e02ffc91c1b4c02992bf3",
+            "torch_version": "2.14.1+cu130",
+            "cuda_available": "True",
+            "cuda_device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+          }
+        },
+        "summary_notes": [
+          "Some target metrics improved while other metrics regressed or acceptance criteria were only partially met."
+        ],
+        "warnings": [],
+        "metadata": {
+          "total_samples": 10000,
+          "calibration_only_improvement": 0,
+          "min_delta": 0.0001
+        }
+      }
+    },
+    "pnasnet_a": {
+      "baseline": {
+        "classification": {
+          "accuracy": 0.1,
+          "balanced_accuracy": 0.1,
+          "macro_f1": 0.01818181818181818,
+          "micro_f1": 0.1,
+          "weighted_f1": 0.01818181818181818,
+          "macro_precision": 0.01,
+          "micro_precision": 0.1,
+          "weighted_precision": 0.01,
+          "macro_recall": 0.1,
+          "micro_recall": 0.1,
+          "weighted_recall": 0.1,
+          "per_class": {
+            "class_0": {
+              "precision": 0.1,
+              "recall": 1.0,
+              "f1": 0.18181818181818182,
+              "support": 1000
+            },
+            "class_1": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1000
+            },
+            "class_2": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1000
+            },
+            "class_3": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1000
+            },
+            "class_4": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1000
+            },
+            "class_5": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1000
+            },
+            "class_6": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1000
+            },
+            "class_7": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1000
+            },
+            "class_8": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1000
+            },
+            "class_9": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1000
+            }
+          }
+        },
+        "calibration": {
+          "brier_score": null,
+          "ece": 0.0,
+          "adaptive_ece": null,
+          "mce": 0.0,
+          "nll": null,
+          "bin_confidences": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bin_accuracies": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bin_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "uncertainty": {
+          "mean_entropy": null,
+          "std_entropy": null,
+          "min_entropy": null,
+          "max_entropy": null,
+          "median_entropy": null,
+          "mean_max_probability": null
+        },
+        "error_detection": {},
+        "selective_prediction": {}
+      },
+      "robustness": {
+        "gaussian_noise": {
+          "1": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          },
+          "2": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          },
+          "3": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          }
+        },
+        "gaussian_blur": {
+          "1": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          },
+          "2": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          },
+          "3": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          }
+        },
+        "brightness": {
+          "1": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          },
+          "2": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          },
+          "3": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          }
+        },
+        "contrast": {
+          "1": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          },
+          "2": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          },
+          "3": {
+            "accuracy": 0.1,
+            "ece": 0.0
+          }
+        }
+      },
+      "diagnosis": [
+        {
+          "issue_id": "class_imbalance_diagnosis:per_class_recall_disparity",
+          "name": "Per-Class Recall Disparity",
+          "category": "class_imbalance",
+          "severity": "high",
+          "certainty": 0.9842,
+          "certainty_level": "high",
+          "explanation": "Observed substantial recall gap across classes: class 'class_1' recall=0.000 (support=1000) vs class 'class_0' recall=1.000 (disparity=1.000, threshold=0.250). This reflects an observed performance disparity rather than proof of a single root cause.",
+          "evidence": {
+            "triggered_metric": "recall_disparity",
+            "observed_recall_disparity": 1.0,
+            "recall_disparity_threshold": 0.25,
+            "min_recall_class": "class_1",
+            "min_recall_value": 0.0,
+            "min_recall_threshold": 0.4,
+            "max_recall_class": "class_0",
+            "max_recall_value": 1.0,
+            "worst_class_support": 1000,
+            "cooccurs_with_minority_support": 0,
+            "per_class_recalls": {
+              "class_0": 1.0,
+              "class_1": 0.0,
+              "class_2": 0.0,
+              "class_3": 0.0,
+              "class_4": 0.0,
+              "class_5": 0.0,
+              "class_6": 0.0,
+              "class_7": 0.0,
+              "class_8": 0.0,
+              "class_9": 0.0
+            },
+            "sample_count": 10000
+          },
+          "triggering_rule": "class_imbalance_diagnosis",
+          "possible_causes": [
+            "Low-performing classes may suffer from feature overlap with other classes, higher label noise, or greater intrinsic difficulty (hypothesis).",
+            "Decision threshold or per-class boundary calibration may under-predict the affected class even without severe frequency skew (hypothesis)."
+          ],
+          "related_recommendations": [],
+          "metadata": {},
+          "dedup_key": null
+        }
+      ],
+      "recommendations": [
+        {
+          "recommendation_id": "per_class_error_analysis",
+          "title": "Conduct Per-Class Error and Confusion Analysis",
+          "description": "Inspect confusion matrices, misclassified examples, feature separability, and label consistency for underperforming classes before modifying training weights.",
+          "related_issue_ids": [
+            "class_imbalance_diagnosis:per_class_recall_disparity"
+          ],
+          "priority": "high",
+          "expected_benefit": "Distinguishes whether poor per-class recall is driven by class frequency skew, inter-class feature overlap, label noise, or insufficient intra-class diversity.",
+          "implementation_complexity": "low",
+          "automation_level": "manual",
+          "is_automatically_actionable": 0,
+          "requires_manual_intervention": 1,
+          "suggested_action": "Audit precision/recall and top confusion pairs for low-performing classes on validation data.",
+          "rationale": "Triggered by per-class recall disparity up to 1.000 affecting ['class_1']. Poor recall alone does not prove sample-count bias; qualitative and confusion-matrix inspection avoids misdiagnosing feature ambiguity as imbalance.",
+          "supporting_evidence": [
+            {
+              "issue_id": "class_imbalance_diagnosis:per_class_recall_disparity",
+              "issue_name": "Per-Class Recall Disparity",
+              "severity": "high",
+              "certainty": 0.9842,
+              "triggering_rule": "class_imbalance_diagnosis",
+              "evidence": {
+                "triggered_metric": "recall_disparity",
+                "observed_recall_disparity": 1.0,
+                "recall_disparity_threshold": 0.25,
+                "min_recall_class": "class_1",
+                "min_recall_value": 0.0,
+                "min_recall_threshold": 0.4,
+                "max_recall_class": "class_0",
+                "max_recall_value": 1.0,
+                "worst_class_support": 1000,
+                "cooccurs_with_minority_support": 0,
+                "per_class_recalls": {
+                  "class_0": 1.0,
+                  "class_1": 0.0,
+                  "class_2": 0.0,
+                  "class_3": 0.0,
+                  "class_4": 0.0,
+                  "class_5": 0.0,
+                  "class_6": 0.0,
+                  "class_7": 0.0,
+                  "class_8": 0.0,
+                  "class_9": 0.0
+                },
+                "sample_count": 10000
+              }
+            }
+          ],
+          "required_inputs": [
+            "validation_confusion_matrix",
+            "per_class_metrics"
+          ],
+          "potential_risks": [
+            "Diagnostic inspection alone does not alter model predictions until follow-up changes are validated."
+          ],
+          "limitations": [
+            "Requires manual review of domain examples and cannot be verified solely from aggregate accuracy."
+          ],
+          "verification_procedure": "Document error modes across affected classes and verify targeted interventions on a stratified validation split.",
+          "strategy_id": "imbalance_strategy",
+          "remediation_id": null,
+          "contradicts": [],
+          "metadata": {
+            "strategy_warnings": [
+              "Withheld class_weighting and resampling_strategy: observed recall disparity lacks accompanying class frequency imbalance evidence."
+            ]
+          }
+        }
+      ],
+      "remediation": {
+        "remediation_id": "temperature_scaling",
+        "strategy_id": "temperature_scaling_strategy",
+        "status": "failed",
+        "approved": 1,
+        "original_model_preserved": 1,
+        "remediated_model_type": null,
+        "model_identity": {
+          "model_class": "trustbench.models.pytorch.PyTorchModelAdapter",
+          "instance_id": 140309776114576,
+          "num_classes": 10,
+          "supports_predict_proba": 1,
+          "supports_predict_logits": 1
+        },
+        "dataset_metadata": {
+          "split_name": "validation"
+        },
+        "parameters": {},
+        "related_recommendation_ids": [],
+        "related_issue_ids": [],
+        "timestamp": "2026-12-09T11:17:18.337759+00:00",
+        "before_metrics": {},
+        "after_metrics": {},
+        "warnings": [
+          "Remediation 'temperature_scaling' failed safely: logits contain non-finite (NaN or Inf) values."
+        ],
+        "error": "ValueError: logits contain non-finite (NaN or Inf) values.",
+        "skip_reason": null,
+        "metadata": {}
+      },
+      "comparison": null
+    }
+  }
+}
