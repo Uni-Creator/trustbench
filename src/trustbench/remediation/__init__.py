@@ -1,0 +1,76 @@
+"""Approval-gated, non-mutating remediation foundation for TrustBench (Phase 4)."""
+
+from trustbench.remediation.engine import RemediationApprovalError, RemediationEngine
+from trustbench.remediation.registry import (
+    REMEDIATION_REGISTRY,
+    RemediationRegistrationError,
+    RemediationRegistry,
+    RemediationStrategy,
+    RemediationStrategyMetadata,
+    get_registered_remediation,
+    list_registered_remediations,
+    register_remediation,
+    unregister_remediation,
+)
+from trustbench.remediation.remediation import (
+    AcceptanceCriteria,
+    ComparisonOutcome,
+    MetricDelta,
+    RemediationData,
+    RemediationPreview,
+    RemediationResult,
+    RemediationStatus,
+    VerificationReport,
+    VerificationVerdict,
+    validate_fitting_split_name,
+)
+from trustbench.remediation.strategies import (
+    SUPPORTED_THRESHOLD_OBJECTIVES,
+    TemperatureScaledModelAdapter,
+    TemperatureScalingStrategy,
+    ThresholdAdjustedModelAdapter,
+    ThresholdOptimizationStrategy,
+    build_temperature_fitting_data,
+    register_builtin_remediations,
+)
+from trustbench.remediation.verification import (
+    BeforeAfterWorkflowResult,
+    compare_evaluation_results,
+    run_before_after_comparison,
+    verify_remediation,
+)
+
+__all__ = [
+    "REMEDIATION_REGISTRY",
+    "SUPPORTED_THRESHOLD_OBJECTIVES",
+    "AcceptanceCriteria",
+    "BeforeAfterWorkflowResult",
+    "ComparisonOutcome",
+    "MetricDelta",
+    "RemediationApprovalError",
+    "RemediationData",
+    "RemediationEngine",
+    "RemediationPreview",
+    "RemediationRegistrationError",
+    "RemediationRegistry",
+    "RemediationResult",
+    "RemediationStatus",
+    "RemediationStrategy",
+    "RemediationStrategyMetadata",
+    "TemperatureScaledModelAdapter",
+    "TemperatureScalingStrategy",
+    "ThresholdAdjustedModelAdapter",
+    "ThresholdOptimizationStrategy",
+    "VerificationReport",
+    "VerificationVerdict",
+    "build_temperature_fitting_data",
+    "compare_evaluation_results",
+    "get_registered_remediation",
+    "list_registered_remediations",
+    "register_builtin_remediations",
+    "register_remediation",
+    "run_before_after_comparison",
+    "unregister_remediation",
+    "validate_fitting_split_name",
+    "verify_remediation",
+]

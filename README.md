@@ -22,6 +22,7 @@ Traditional model evaluation focuses almost exclusively on accuracy. TrustBench 
 - **Robustness**: How gracefully does performance degrade under physical, digital, and environmental corruptions?
 - **Uncertainty & Error Detection**: Can predictive entropy and free energy identify incorrect predictions before downstream failures occur?
 - **Selective Prediction**: What error rate is achieved when models defer low-confidence decisions?
+- **Diagnosis, Recommendation & Remediation**: Deterministic, non-mutating issue diagnosis, evidence-linked recommendations, approval-gated fixes (temperature scaling, threshold optimization), and held-out before/after verification.
 - **Multi-Framework**: Evaluate PyTorch, Scikit-learn, ONNX Runtime, TensorFlow/Keras, and JAX models using identical contracts.
 - **Multi-Task**: Native evaluators for Classification, Regression, Information Retrieval, and Semantic Segmentation.
 
@@ -229,6 +230,7 @@ Ready-to-run examples are available in the [`examples/`](https://github.com/Uni-
 7. **[07_save_and_reproduce_experiment.py](https://github.com/Uni-Creator/trustbench/blob/main/examples/07_save_and_reproduce_experiment.py)**: Atomic experiment persistence and checksum verification.
 8. **[08_create_custom_metric.py](https://github.com/Uni-Creator/trustbench/blob/main/examples/08_create_custom_metric.py)**: Register custom evaluation scoring functions.
 9. **[09_create_custom_model_adapter.py](https://github.com/Uni-Creator/trustbench/blob/main/examples/09_create_custom_model_adapter.py)**: Implement the runtime `ModelAdapter` protocol.
+10. **[10_diagnose_remediate_compare.py](https://github.com/Uni-Creator/trustbench/blob/main/examples/10_diagnose_remediate_compare.py)**: End-to-end evaluation, diagnosis, recommendation, approval-gated remediation, and before/after verification.
 
 ---
 

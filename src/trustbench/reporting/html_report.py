@@ -285,6 +285,84 @@ _TEMPLATE_SRC = """\
   </section>
   {% endif %}
 
+  {% if diagnosis_issues %}
+  <!-- Diagnosis -->
+  <section>
+    <h2>Diagnosis ({{ diagnosis_issues|length }} Issue(s))</h2>
+    <table>
+      <thead><tr><th>Severity</th><th>Certainty</th><th>Category</th><th>Issue</th><th>Explanation</th></tr></thead>
+      <tbody>
+        {% for issue in diagnosis_issues %}
+        <tr>
+          <td><span class="badge {% if issue.severity in ('critical', 'high') %}bad{% elif issue.severity == 'medium' %}warn{% else %}good{% endif %}">{{ issue.severity }}</span></td>
+          <td>{{ "%.2f"|format(issue.certainty) }}</td>
+          <td>{{ issue.category }}</td>
+          <td>{{ issue.name }}</td>
+          <td>{{ issue.explanation }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
+  {% if recommendation_rows %}
+  <!-- Recommendations -->
+  <section>
+    <h2>Recommendations ({{ recommendation_rows|length }})</h2>
+    <table>
+      <thead><tr><th>Priority</th><th>Automation</th><th>ID</th><th>Title</th><th>Expected Benefit</th></tr></thead>
+      <tbody>
+        {% for rec in recommendation_rows %}
+        <tr>
+          <td><span class="badge {% if rec.priority in ('critical', 'high') %}warn{% else %}good{% endif %}">{{ rec.priority }}</span></td>
+          <td>{{ rec.automation_level }}</td>
+          <td>{{ rec.recommendation_id }}</td>
+          <td>{{ rec.title }}</td>
+          <td>{{ rec.expected_benefit }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
+  {% if remediation_info %}
+  <!-- Remediation -->
+  <section>
+    <h2>Remediation Summary</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Remediation ID</td><td>{{ remediation_info.remediation_id }}</td></tr>
+        <tr><td>Status</td><td>{{ remediation_info.status }}</td></tr>
+        <tr><td>Parameters</td><td>{{ remediation_info.parameters }}</td></tr>
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
+  {% if comparison_rows %}
+  <!-- Before/After Comparison -->
+  <section>
+    <h2>Before/After Comparison — {{ comparison_outcome }}</h2>
+    <table>
+      <thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Delta</th><th>Outcome</th></tr></thead>
+      <tbody>
+        {% for row in comparison_rows %}
+        <tr>
+          <td>{{ row.metric_name }}</td>
+          <td>{{ row.before }}</td>
+          <td>{{ row.after }}</td>
+          <td>{{ row.delta }}</td>
+          <td><span class="badge {% if row.outcome == 'improved' %}good{% elif row.outcome == 'regressed' %}bad{% else %}warn{% endif %}">{{ row.outcome }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
   {% if metadata_rows %}
   <!-- Experiment Metadata -->
   <section>
@@ -517,6 +595,10 @@ def generate_html_report(
     title: str | None = None,
     report_metadata: dict[str, Any] | None = None,
     filename: str = "report.html",
+    diagnosis: Any = None,
+    recommendations: Any = None,
+    remediation: Any = None,
+    comparison: Any = None,
 ) -> Path:
     """Generate a self-contained HTML report from an :class:`EvaluationResult`.
 
@@ -687,6 +769,43 @@ def generate_html_report(
         except (AttributeError, ValueError):
             config_json = None
 
+    def _as_dict(obj: Any) -> dict[str, Any] | None:
+        if obj is None:
+            return None
+        if hasattr(obj, "to_dict") and callable(obj.to_dict):
+            return dict(obj.to_dict())
+        return dict(obj) if isinstance(obj, dict) else None
+
+    diag_d = _as_dict(diagnosis)
+    diagnosis_issues = diag_d.get("issues", []) if diag_d else []
+
+    rec_d = _as_dict(recommendations)
+    recommendation_rows = rec_d.get("recommendations", []) if rec_d else []
+
+    rem_d = _as_dict(remediation)
+    remediation_info = (
+        {
+            "remediation_id": rem_d.get("remediation_id"),
+            "status": rem_d.get("status"),
+            "parameters": rem_d.get("parameters"),
+        }
+        if rem_d
+        else None
+    )
+
+    comp_d = _as_dict(comparison)
+    comparison_outcome = comp_d.get("outcome", "") if comp_d else ""
+    comparison_rows = []
+    if comp_d and isinstance(comp_d.get("metric_deltas"), dict):
+        for m_name, d_val in sorted(comp_d["metric_deltas"].items()):
+            comparison_rows.append({
+                "metric_name": m_name,
+                "before": f"{d_val['before']:.4f}",
+                "after": f"{d_val['after']:.4f}",
+                "delta": f"{d_val['absolute_change']:+.4f}",
+                "outcome": d_val.get("outcome", "unchanged"),
+            })
+
     #  Render
     env = Environment(autoescape=select_autoescape(["html"]))
     template = env.from_string(_TEMPLATE_SRC)
@@ -713,6 +832,11 @@ def generate_html_report(
         severity_comparison_svg=severity_comparison_svg,
         metadata_rows=metadata_rows,
         config_json=config_json,
+        diagnosis_issues=diagnosis_issues,
+        recommendation_rows=recommendation_rows,
+        remediation_info=remediation_info,
+        comparison_outcome=comparison_outcome,
+        comparison_rows=comparison_rows,
     )
 
     report_path = out / filename

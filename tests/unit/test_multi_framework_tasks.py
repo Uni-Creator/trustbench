@@ -38,10 +38,8 @@ from trustbench.models.jax import JAXModelAdapter
 from trustbench.models.keras import KerasModelAdapter
 from trustbench.models.onnx import ONNXModelAdapter
 
-
-# ==============================================================================
 # 1. Framework Adapters: Scikit-Learn
-# ==============================================================================
+
 class TestSklearnModelAdapter:
     """Test suite for Scikit-learn estimator adapter."""
 
@@ -94,9 +92,9 @@ class TestSklearnModelAdapter:
         np.testing.assert_allclose(preds, y, atol=1e-5)
 
 
-# ==============================================================================
+
 # 2. Framework Adapters: ONNX, Keras, JAX
-# ==============================================================================
+
 class TestOptionalFrameworkAdapters:
     """Test suite for optional framework adapters and error reporting."""
 
@@ -161,9 +159,9 @@ class TestOptionalFrameworkAdapters:
             JAXModelAdapter(lambda p, x: x, params={}, num_classes=2)
 
 
-# ==============================================================================
+
 # 3. Task Support: Regression Evaluator & Metrics
-# ==============================================================================
+
 class TestRegressionTask:
     """Test suite for regression evaluation metrics and evaluator."""
 
@@ -216,9 +214,9 @@ class TestRegressionTask:
         assert len(result.residuals) == 50
 
 
-# ==============================================================================
+
 # 4. Task Support: Information Retrieval Evaluator & Metrics
-# ==============================================================================
+
 class TestRetrievalTask:
     """Test suite for retrieval and ranking evaluation."""
 
@@ -258,9 +256,9 @@ class TestRetrievalTask:
         assert "mrr" in res.summary
 
 
-# ==============================================================================
+
 # 5. Task Support: Semantic Segmentation Evaluator & Metrics
-# ==============================================================================
+
 class TestSegmentationTask:
     """Test suite for semantic segmentation evaluation."""
 
@@ -302,9 +300,9 @@ class TestSegmentationTask:
         assert result.summary["miou"] == pytest.approx(1.0)
 
 
-# ==============================================================================
+
 # 6. Advanced Evaluation: Fairness & OOD Detection
-# ==============================================================================
+
 class TestAdvancedEvaluation:
     """Test suite for algorithmic fairness and out-of-distribution evaluation."""
 
@@ -333,9 +331,9 @@ class TestAdvancedEvaluation:
         assert metrics["detection_accuracy"] == pytest.approx(1.0)
 
 
-# ==============================================================================
+
 # 7. TrustBench Integration: Auto-wrapping Scikit-Learn Estimators
-# ==============================================================================
+
 class TestTrustBenchWrapping:
     """Test TrustBench high-level entrypoint with scikit-learn estimators."""
 

@@ -62,3 +62,34 @@ archive_path = store.export("my_experiment_id", "my_experiment.tar.gz")
 # Import safely with ZipSlip protection
 new_record = store.import_experiment("my_experiment.tar.gz")
 ```
+
+---
+
+## Before/After Remediation Comparison
+
+TrustBench provides structured before/after verification comparing an original model against a remediated wrapper on a strictly separated evaluation split (`test`), preventing fitting-set data leakage:
+
+```python
+from trustbench.remediation import (
+    AcceptanceCriteria,
+    RemediationData,
+    run_before_after_comparison,
+)
+
+workflow = run_before_after_comparison(
+    original_model=model,
+    evaluation_dataset=test_dataset,
+    remediation_id="temperature_scaling",
+    fitting_data=RemediationData(split_name="calibration", dataset=cal_dataset),
+    approve=True,
+    acceptance_criteria=AcceptanceCriteria(
+        required_improvements=["ece"],
+        no_regression_metrics=["accuracy"],
+    ),
+)
+
+print(workflow.comparison.outcome.value)
+workflow.comparison.save("artifacts/comparison_run")
+```
+
+Comparison reports classify outcomes into `improvement_verified`, `partial_improvement`, `no_meaningful_improvement`, `regression_detected`, or `inconclusive`, track absolute and relative metric deltas, distinguish calibration-only improvements from accuracy gains, and persist `comparison_report.json` alongside `comparison_report.md`.

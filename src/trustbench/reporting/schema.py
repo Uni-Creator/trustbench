@@ -35,6 +35,16 @@ REPORT_SCHEMA_VERSION = "1.0"
 
 
 
+def _serialize_optional_section(obj: Any) -> dict[str, Any] | None:
+    if obj is None:
+        return None
+    if hasattr(obj, "to_dict") and callable(obj.to_dict):
+        return dict(obj.to_dict())
+    if isinstance(obj, dict):
+        return dict(obj)
+    return None
+
+
 def build_report_dict(
     result: EvaluationResult,
     *,
@@ -44,6 +54,10 @@ def build_report_dict(
     lineage: dict[str, Any] | None = None,
     extra_metadata: dict[str, Any] | None = None,
     include_predictions: bool = False,
+    diagnosis: Any = None,
+    recommendations: Any = None,
+    remediation: Any = None,
+    comparison: Any = None,
 ) -> dict[str, Any]:
     """Construct a fully structured, schema-versioned report dictionary.
 
@@ -102,7 +116,7 @@ def build_report_dict(
     calibration = result.metrics.get("calibration", {})
     uncertainty = result.metrics.get("uncertainty", {})
     error_detection = result.metrics.get("error_detection", {})
-    selective = result.metrics.get("selective", {})
+    selective = result.metrics.get("selective_prediction") or result.metrics.get("selective", {})
     robustness = result.metrics.get("robustness", {})
     summary = result.summary
 
@@ -123,6 +137,19 @@ def build_report_dict(
         "lineage": lineage,
         "configuration": configuration,
     }
+
+    diag_dict = _serialize_optional_section(diagnosis)
+    if diag_dict is not None:
+        report["diagnosis"] = diag_dict
+    rec_dict = _serialize_optional_section(recommendations)
+    if rec_dict is not None:
+        report["recommendations"] = rec_dict
+    rem_dict = _serialize_optional_section(remediation)
+    if rem_dict is not None:
+        report["remediation"] = rem_dict
+    comp_dict = _serialize_optional_section(comparison)
+    if comp_dict is not None:
+        report["comparison"] = comp_dict
 
     if include_predictions:
         try:
@@ -156,6 +183,10 @@ def generate_json_report(
     extra_metadata: dict[str, Any] | None = None,
     include_predictions: bool = False,
     filename: str = "report.json",
+    diagnosis: Any = None,
+    recommendations: Any = None,
+    remediation: Any = None,
+    comparison: Any = None,
 ) -> Path:
     """Write a versioned JSON report to *output_dir/filename*.
 
@@ -187,6 +218,10 @@ def generate_json_report(
         lineage=lineage,
         extra_metadata=extra_metadata,
         include_predictions=include_predictions,
+        diagnosis=diagnosis,
+        recommendations=recommendations,
+        remediation=remediation,
+        comparison=comparison,
     )
 
     content = json.dumps(report_dict, indent=2, cls=NpEncoder)

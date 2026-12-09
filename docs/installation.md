@@ -50,7 +50,7 @@ Expected output:
 ```text
 trustbench x.y.z
 ```
-*(e.g., `trustbench 0.2.3`)*
+*(e.g., `trustbench 0.3.0`)*
 
 Verify Python imports:
 ```python

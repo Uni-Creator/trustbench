@@ -13,3 +13,7 @@ site
 .coverage
 .coverage.*
 coverage.xml
+data
+runs
+research
+*.pyc

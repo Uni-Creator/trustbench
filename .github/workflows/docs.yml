@@ -33,5 +33,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          uv run --no-sync --group docs mike deploy --push --update-aliases 0.2 latest
+          uv run --no-sync --group docs mike deploy --push --update-aliases 0.3 latest
           uv run --no-sync --group docs mike set-default --push latest

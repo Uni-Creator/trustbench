@@ -8,6 +8,7 @@ Traditional model evaluation focuses almost exclusively on test accuracy. TrustB
 - **Robustness**: How severely does performance degrade when inputs suffer from physical, digital, or environmental corruptions?
 - **Uncertainty & Error Detection**: Can uncertainty metrics (predictive entropy, free energy) catch incorrect predictions before they cause failures?
 - **Selective Prediction**: What risk-coverage trade-off is achievable if low-confidence predictions are deferred?
+- **Diagnosis, Recommendation & Remediation**: What specific reliability issues exist, what evidence supports them, which corrective actions apply safely, and did an approved fix measurably improve a held-out test split?
 - **Multi-Task & Multi-Framework**: Does evaluation work seamlessly across Classification, Regression, Information Retrieval, and Semantic Segmentation across PyTorch, Scikit-learn, ONNX Runtime, and experimental adapters for Keras and JAX?
 
 ---

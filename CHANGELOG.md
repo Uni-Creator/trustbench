@@ -2,6 +2,17 @@
 
 All notable changes to TrustBench are documented in this file following the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) standard. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.3.0] - 2026-12-09
+
+### Added
+- **Diagnosis Engine (`trustbench.diagnosis`)**: Deterministic, framework-independent diagnostic system (`Issue`, `IssueSeverity`, `IssueCategory`, `DiagnosticContext`, `DiagnosisReport`, `RuleRegistry`, `DiagnosisEngine`) with built-in rules for calibration, class imbalance, overfitting, robustness, and binary decision thresholds.
+- **Recommendation Engine (`trustbench.recommendations`)**: Evidence-linked, non-LLM recommendation engine (`Recommendation`, `RecommendationContext`, `RecommendationReport`, `RecommendationRegistry`, `RecommendationEngine`) with prerequisite gating, multi-issue merging, and contradiction resolution.
+- **Approval-Gated Remediation & Verification (`trustbench.remediation`)**: Non-mutating `TemperatureScalingStrategy` (`TemperatureScaledModelAdapter`) and `ThresholdOptimizationStrategy` (`ThresholdAdjustedModelAdapter`), leakage-guarded `verify_remediation()`, `compare_evaluation_results()`, `run_before_after_comparison()`, `AcceptanceCriteria`, and `ComparisonOutcome` reports (`comparison_report.json`, `comparison_report.md`).
+- **Public API & CLI Integration**: Added `TrustBench.diagnose()`, `.recommend()`, `.preview_remediation()`, `.remediate()`, and `.compare()`, plus CLI commands `trustbench diagnose`, `trustbench recommend`, `trustbench remediate`, and structured `trustbench compare` outputs with optional JSON/HTML report sections.
+- **End-to-End Example**: Added `examples/10_diagnose_remediate_compare.py`.
+
 ## [0.2.3] - 2026-11-12
 
 ### Added

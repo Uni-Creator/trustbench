@@ -1,6 +1,8 @@
 """TrustBench: Evaluation framework for machine learning model reliability."""
 
-__version__ = "0.2.3"
+__version__ = "0.3.0"
+
+from typing import TYPE_CHECKING
 
 from trustbench.benchmark import TrustBench
 from trustbench.core.evaluator import evaluate
@@ -44,18 +46,71 @@ from trustbench.registry import (
     validate_model_adapter,
 )
 
+if TYPE_CHECKING:
+    from trustbench.diagnosis import (
+        DiagnosisEngine,
+        DiagnosisReport,
+        DiagnosticContext,
+        Issue,
+        IssueCategory,
+        IssueSeverity,
+    )
+    from trustbench.recommendations import (
+        AutomationSupportLevel,
+        Recommendation,
+        RecommendationContext,
+        RecommendationEngine,
+        RecommendationPriority,
+        RecommendationReport,
+    )
+    from trustbench.remediation import (
+        AcceptanceCriteria,
+        ComparisonOutcome,
+        RemediationApprovalError,
+        RemediationData,
+        RemediationEngine,
+        RemediationPreview,
+        RemediationResult,
+        RemediationStatus,
+        VerificationReport,
+        VerificationVerdict,
+        compare_evaluation_results,
+        run_before_after_comparison,
+        verify_remediation,
+    )
+
 __all__ = [
+    "AcceptanceCriteria",
+    "AutomationSupportLevel",
+    "ComparisonOutcome",
     "DatasetAdapter",
+    "DiagnosisEngine",
+    "DiagnosisReport",
+    "DiagnosticContext",
     "EvaluationResult",
     "GenericDatasetAdapter",
     "GenericModelAdapter",
     "InMemoryDatasetAdapter",
+    "Issue",
+    "IssueCategory",
+    "IssueSeverity",
     "JAXModelAdapter",
     "KerasModelAdapter",
     "ModelAdapter",
     "ONNXModelAdapter",
     "PyTorchModelAdapter",
+    "Recommendation",
+    "RecommendationContext",
+    "RecommendationEngine",
+    "RecommendationPriority",
+    "RecommendationReport",
     "RegressionResult",
+    "RemediationApprovalError",
+    "RemediationData",
+    "RemediationEngine",
+    "RemediationPreview",
+    "RemediationResult",
+    "RemediationStatus",
     "RetrievalResult",
     "SecurityError",
     "SegmentationResult",
@@ -65,7 +120,10 @@ __all__ = [
     "TrustBench",
     "TrustBenchError",
     "UnsupportedCapabilityError",
+    "VerificationReport",
+    "VerificationVerdict",
     "__version__",
+    "compare_evaluation_results",
     "compute_fairness_metrics",
     "compute_label_distribution_shift",
     "compute_ood_detection_metrics",
@@ -85,12 +143,54 @@ __all__ = [
     "register_dataset_adapter",
     "register_metric",
     "register_model_adapter",
+    "run_before_after_comparison",
     "validate_dataset_adapter",
     "validate_model_adapter",
+    "verify_remediation",
 ]
 
 
 def __getattr__(name: str):
+    if name in (
+        "DiagnosisEngine",
+        "DiagnosisReport",
+        "DiagnosticContext",
+        "Issue",
+        "IssueCategory",
+        "IssueSeverity",
+    ):
+        from trustbench import diagnosis
+
+        return getattr(diagnosis, name)
+    if name in (
+        "AutomationSupportLevel",
+        "Recommendation",
+        "RecommendationContext",
+        "RecommendationEngine",
+        "RecommendationPriority",
+        "RecommendationReport",
+    ):
+        from trustbench import recommendations
+
+        return getattr(recommendations, name)
+    if name in (
+        "AcceptanceCriteria",
+        "ComparisonOutcome",
+        "RemediationApprovalError",
+        "RemediationData",
+        "RemediationEngine",
+        "RemediationPreview",
+        "RemediationResult",
+        "RemediationStatus",
+        "VerificationReport",
+        "VerificationVerdict",
+        "compare_evaluation_results",
+        "run_before_after_comparison",
+        "verify_remediation",
+    ):
+        from trustbench import remediation
+
+        return getattr(remediation, name)
     if name == "ExperimentManager":
         from trustbench.experiments.manager import ExperimentManager
 

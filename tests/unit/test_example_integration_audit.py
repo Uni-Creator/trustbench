@@ -27,9 +27,8 @@ from trustbench.evaluation.uncertainty import (
 )
 from trustbench.experiments.comparison import ExperimentComparator
 
-# =====================================================================
 # 1. Calibration & Temperature Scaling
-# =====================================================================
+
 
 
 def test_hand_computed_calibration_metrics():
@@ -129,9 +128,9 @@ def test_held_out_calibration_separation():
     assert metrics_cal["brier_score"] >= 0.0
 
 
-# =====================================================================
+
 # 2. Uncertainty & Error Detection
-# =====================================================================
+
 
 
 def test_perfect_error_detection_separation():
@@ -191,9 +190,9 @@ def test_selective_prediction_excess_risk():
     assert pytest.approx(rc["aurc"], abs=1e-6) == rc["optimal_aurc"]
 
 
-# =====================================================================
+
 # 3. Checkpoint Comparison
-# =====================================================================
+
 
 
 def test_checkpoint_comparison_schema_and_deltas():

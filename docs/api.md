@@ -33,6 +33,37 @@ bench = TrustBench.from_config("trustbench.yaml")
 result = bench.evaluate()
 ```
 
+### Diagnosis, Recommendation, Remediation & Comparison
+
+`TrustBench` exposes an end-to-end reliability workflow without mutating the original model:
+
+```python
+from trustbench import RecommendationContext, RemediationData, TrustBench
+
+bench = TrustBench(model=model, dataset=test_dataset)
+
+# 1. Evaluate
+result = bench.evaluate()
+
+# 2. Diagnose issues
+diagnosis = bench.diagnose(result)
+
+# 3. Generate evidence-linked recommendations
+recommendations = bench.recommend(
+    diagnosis,
+    context=RecommendationContext(has_calibration_split=True, has_logits=True),
+)
+
+# 4. Preview and apply an approved remediation
+cal_data = RemediationData(split_name="calibration", dataset=cal_dataset)
+preview = bench.preview_remediation("temperature_scaling", fitting_data=cal_data)
+remediation = bench.remediate("temperature_scaling", fitting_data=cal_data, approve=True)
+
+# 5. Compare original vs. remediated model on the held-out test split
+comparison = bench.compare(modified=remediation, fitting_data=cal_data)
+print(comparison.outcome.value, comparison.improved_metrics)
+```
+
 ---
 
 ## 2. Core Evaluators
