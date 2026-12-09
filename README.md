@@ -28,6 +28,22 @@ Traditional model evaluation focuses almost exclusively on accuracy. TrustBench 
 
 ---
 
+## Real-World Benchmark: Five CIFAR-10 Models
+
+Evaluated across 5 CIFAR-10 architectures (`n = 10,000` test samples) with post-hoc temperature scaling fitted on a held-out validation split (`n = 5,000`, `seed = 42`):
+
+| Model | Accuracy | ECE | Brier | After remediation |
+|---|---:|---:|---:|---|
+| `shufflenetv2_0_5` | 0.8732 | 0.0214 | 0.1863 | ECE **0.0086** (-60%), Brier **0.1853** (`improvement_verified`) |
+| `pnasnet_b` | 0.9085 | 0.0391 | 0.1390 | ECE **0.0092** (-77%), Brier **0.1337** (`improvement_verified`) |
+| `shufflenet_g3` | 0.8984 | 0.0331 | 0.1507 | ECE **0.0058** (-82%), Brier **0.1469** (`improvement_verified`) |
+| `lenet` | 0.7217 | 0.0116 | 0.3833 | ECE 0.0130 (+12%), Brier 0.3833 (`partial_improvement` — regression caught) |
+| `pnasnet_a` *(NaN weights)* | 0.1000 | 0.0000 | `NaN` | `failed` — non-finite logits rejected safely |
+
+See the [complete CIFAR-10 benchmark report, figures, and reproduction instructions](https://github.com/Uni-Creator/trustbench/blob/main/benchmarks/cifar10/README.md).
+
+---
+
 ## Architecture Overview
 
 ```mermaid
@@ -214,25 +230,6 @@ To guarantee mathematical correctness and numerical fidelity, TrustBench metrics
 
 > [!NOTE]
 > **Task Maturity**: Classification, Calibration, Robustness, Uncertainty, and Error Detection are core, production-verified pipelines with end-to-end integration tests. Specialized domain pipelines (Information Retrieval, Semantic Segmentation, and Algorithmic Fairness) and non-PyTorch adapters (Keras, JAX) are provided with protocol compliance tests and marked as experimental extensions.
-
----
-
-## CIFAR-10 Pretrained Benchmark & Remediation Results
-
-End-to-end validation of `TrustBench` (`evaluate` → `diagnose` → `recommend` → `remediate` → `compare`) across 5 pretrained CIFAR-10 models (temperature scaling fitted on a held-out validation split of `n=5,000` and verified on the official CIFAR-10 test set of `n=10,000`):
-
-| Model | Test Accuracy | ECE (Before → After) | NLL (Before → After) | Fitted $T^*$ | Outcome |
-|---|---:|---:|---:|---:|---|
-| `shufflenetv2_0_5` | 0.8732 | 0.0214 → **0.0086** | 0.3823 → **0.3765** | 1.1428 | `improvement_verified` |
-| `pnasnet_b` | 0.9085 | 0.0391 → **0.0092** | 0.3079 → **0.2784** | 1.3988 | `improvement_verified` |
-| `shufflenet_g3` | 0.8984 | 0.0331 → **0.0058** | 0.3137 → **0.2951** | 1.3358 | `improvement_verified` |
-| `lenet` | 0.7217 | 0.0116 → 0.0130 | 0.8085 → 0.8086 | 0.9904 | `partial_improvement` *(already calibrated; caught by verification)* |
-| `pnasnet_a` *(NaN weights)* | 0.1000 | 0.0000 | `nan` | — | `failed` *(safely rejected non-finite logits)* |
-
-Key takeaways:
-- Temperature scaling reduced ECE by **60%–82%** and improved NLL on all three overconfident models (`T* > 1.0`) while preserving exact test accuracy.
-- `compare()` flagged `lenet`'s slight ECE regression (`0.0116` → `0.0130`) rather than blindly accepting remediation.
-- `remediate()` safely rejected `pnasnet_a`'s non-finite logits without crashing or mutating the original model.
 
 ---
 

@@ -1,0 +1,55 @@
+benchmark_name: TrustBench CIFAR-10 Top-5 Small Models
+dataset:
+  name: CIFAR-10
+  test_samples: 10000
+  validation_samples: 5000
+  validation_split_seed: 42
+  validation_fraction: 0.1
+  normalization_mean:
+  - 0.4914
+  - 0.4822
+  - 0.4465
+  normalization_std:
+  - 0.247
+  - 0.2435
+  - 0.2616
+evaluation:
+  batch_size: 256
+  seed: 42
+  metrics:
+  - classification
+  - calibration
+  - uncertainty
+  - error_detection
+  - selective_prediction
+robustness:
+  corruptions:
+  - gaussian_noise
+  - gaussian_blur
+  - brightness
+  - contrast
+  severities:
+  - 1
+  - 2
+  - 3
+  base_seed: 42
+remediation:
+  strategy: temperature_scaling
+  fitting_split: validation
+  evaluation_split: test
+  acceptance_criteria:
+    required_improvements:
+    - ece
+    no_regression_metrics:
+    - accuracy
+software:
+  python: 3.11.16
+  platform: Linux-7.0.0-43-generic-x86_64-with-glibc2.39
+  trustbench: 0.3.0
+  torch: 2.14.1+cu130
+  torchvision: 0.29.1+cu130
+  numpy: 2.4.6
+  scipy: 1.17.1
+  scikit_learn: 1.9.1
+  device: cuda
+  gpu_name: NVIDIA GeForce RTX 3050 6GB Laptop GPU
