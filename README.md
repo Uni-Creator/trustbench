@@ -217,6 +217,25 @@ To guarantee mathematical correctness and numerical fidelity, TrustBench metrics
 
 ---
 
+## CIFAR-10 Pretrained Benchmark & Remediation Results
+
+End-to-end validation of `TrustBench` (`evaluate` → `diagnose` → `recommend` → `remediate` → `compare`) across 5 pretrained CIFAR-10 models (temperature scaling fitted on a held-out validation split of `n=5,000` and verified on the official CIFAR-10 test set of `n=10,000`):
+
+| Model | Test Accuracy | ECE (Before → After) | NLL (Before → After) | Fitted $T^*$ | Outcome |
+|---|---:|---:|---:|---:|---|
+| `shufflenetv2_0_5` | 0.8732 | 0.0214 → **0.0086** | 0.3823 → **0.3765** | 1.1428 | `improvement_verified` |
+| `pnasnet_b` | 0.9085 | 0.0391 → **0.0092** | 0.3079 → **0.2784** | 1.3988 | `improvement_verified` |
+| `shufflenet_g3` | 0.8984 | 0.0331 → **0.0058** | 0.3137 → **0.2951** | 1.3358 | `improvement_verified` |
+| `lenet` | 0.7217 | 0.0116 → 0.0130 | 0.8085 → 0.8086 | 0.9904 | `partial_improvement` *(already calibrated; caught by verification)* |
+| `pnasnet_a` *(NaN weights)* | 0.1000 | 0.0000 | `nan` | — | `failed` *(safely rejected non-finite logits)* |
+
+Key takeaways:
+- Temperature scaling reduced ECE by **60%–82%** and improved NLL on all three overconfident models (`T* > 1.0`) while preserving exact test accuracy.
+- `compare()` flagged `lenet`'s slight ECE regression (`0.0116` → `0.0130`) rather than blindly accepting remediation.
+- `remediate()` safely rejected `pnasnet_a`'s non-finite logits without crashing or mutating the original model.
+
+---
+
 ## Tutorials & Examples
 
 Ready-to-run examples are available in the [`examples/`](https://github.com/Uni-Creator/trustbench/tree/main/examples) directory:
